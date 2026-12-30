@@ -295,8 +295,8 @@ def semantic_audit(root, contract, embedder, threshold=DEFAULT_THRESHOLD, limit=
 def semantic_html(report):
     e=lambda x:escape(str(x),quote=True)
     s=report["summary"]
-    cards=[("规则质检",report.get("structural_status","—")),("窗口数",s["examined_windows"]),
-           ("模型已评分",s["model_scored"]),("待复核",s["review_windows"])]
+    cards=[("Structural · 规则质检",report.get("structural_status","—")),("Windows · 窗口数",s["examined_windows"]),
+           ("Scored · 模型已评分",s["model_scored"]),("Review · 待复核",s["review_windows"])]
     top="".join(f'<div><small>{e(k)}</small><strong>{e(v)}</strong></div>' for k,v in cards)
     rows="".join("<tr>"+"".join(f"<td>{e(v)}</td>" for v in
         (r["episode"],r["language"],r["start_ms"],r["end_ms"],r["source_cues"],r["target_cues"],
@@ -305,4 +305,4 @@ def semantic_html(report):
     return f"""<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ReelQC semantic review</title><style>body{{font:15px/1.5 system-ui;background:#f1f5f9;color:#182b3f;margin:0}}main{{max-width:1200px;margin:auto;padding:26px}}.cards{{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}}.cards div,section{{background:white;border:1px solid #dce5ef;border-radius:12px;padding:16px}}strong{{font-size:24px;display:block}}table{{border-collapse:collapse;width:100%;min-width:850px}}th,td{{text-align:left;border-bottom:1px solid #e5edf4;padding:9px;vertical-align:top}}section{{margin:16px 0;overflow:auto}}small,p{{color:#5f7286}}</style><main><h1>多语种语义复核 / Semantic review</h1>
 <p>{e(report["series_id"])} · {e(report["model"])} · threshold {e(report["threshold"])} · combined screening: {e(report.get("screening_state","—"))}</p>
-<div class="cards">{top}</div><p>因上限未扫描：{e(s["omitted_by_limit"])}；无有效字幕轨对：{e(s["skipped_track_pairs"])}。分数不是翻译准确率。</p><section><table><thead><tr><th>集数</th><th>语种</th><th>开始 ms</th><th>结束 ms</th><th>原文条号</th><th>译文条号</th><th>时间覆盖</th><th>相似度</th><th>状态</th><th>复核依据</th></tr></thead><tbody>{rows}</tbody></table></section><section><h2>未扫描轨对</h2><ul>{skipped}</ul></section><p>{e(report["scope"])}</p></main></html>"""
+<div class="cards">{top}</div><p>Omitted by limit / 因上限未扫描：{e(s["omitted_by_limit"])}；Skipped pairs / 无有效字幕轨对：{e(s["skipped_track_pairs"])}。Similarity is not translation accuracy. 分数不是翻译准确率。</p><section><table><thead><tr><th>Episode / 集数</th><th>Locale / 语种</th><th>Start ms</th><th>End ms</th><th>Source cues</th><th>Target cues</th><th>Coverage</th><th>Similarity</th><th>State</th><th>Review reasons</th></tr></thead><tbody>{rows}</tbody></table></section><section><h2>Skipped track pairs / 未扫描轨对</h2><ul>{skipped}</ul></section><p>{e(report["scope"])}</p></main></html>"""

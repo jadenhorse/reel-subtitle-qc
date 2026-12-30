@@ -45,7 +45,7 @@ def html_report(r):
 <div class="cards">{cards_html}</div>
 <section><h2>交付矩阵 / Delivery matrix</h2><p>CHECKED = 现有检查未发现问题，不等于翻译验收。 / Not a human translation approval.</p>
 <table><thead><tr><th>集数 / Episode</th><th>语种 / Language</th><th>版本 / Revision</th><th>条数 / Cues</th><th>阻断 / Blockers</th><th>复核 / Warnings</th><th>结果 / Result</th></tr></thead><tbody>{tracks}</tbody></table></section>
-<section><h2>问题清单 / Findings</h2><div class="toolbar"><label>严重程度 / Severity <select id="severity"><option value="">全部 / All</option><option value="blocker">阻断 / Blockers</option><option value="warning">复核 / Warnings</option></select></label><label>搜索 / Find <input id="search" placeholder="集数、语种、问题"></label><span id="count">{len(r["findings"])} items</span></div>
+<section><h2>问题清单 / Findings</h2><div class="toolbar"><label>严重程度 / Severity <select id="severity"><option value="">全部 / All</option><option value="blocker">阻断 / Blockers</option><option value="warning">复核 / Warnings</option></select></label><label>搜索 / Find <input id="search" placeholder="Episode, locale, rule"></label><span id="count">{len(r["findings"])} items</span></div>
 <table><thead><tr><th>严重度 / Severity</th><th>集数 / Episode</th><th>语种 / Language</th><th>时间 / Time</th><th>规则 / Issue</th><th>详情 / Detail</th></tr></thead><tbody>{rows}</tbody></table></section>
 <footer>{e(r["scope"])} · Reports may still contain sensitive project identifiers and file hashes. Review before sharing.</footer></main>
 <script>

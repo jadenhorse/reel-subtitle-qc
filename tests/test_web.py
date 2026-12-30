@@ -138,6 +138,38 @@ class HTTPTests(unittest.TestCase):
         self.assertIn("webkitdirectory", raw.decode())
         self.assertIn("下载合同模板", raw.decode())
 
+    def test_english_and_chinese_route_language(self):
+        for route, label in (("/", "Batch audit"), ("/intake", "Redelivery"), ("/semantic", "Semantic review"), ("/radar", "Story radar")):
+            with self.subTest(route=route):
+                status, headers, raw = self.request("GET", route+"?lang=en")
+                self.assertEqual(status, 200)
+                page=raw.decode()
+                self.assertIn('lang="en"', page)
+                self.assertIn(label, page)
+                self.assertIn('href="/intake?lang=en"', page)
+                self.assertIn('href="'+route+'?lang=zh"', page)
+                self.assertIn("frame-ancestors 'none'", headers["Content-Security-Policy"])
+                self.assertNotIn("https://", page)
+                import re
+                self.assertEqual(set(re.findall(r"[\u3400-\u9fff]+",page)), {"中文"})
+                status, _, raw = self.request("GET", route+"?lang=zh")
+                self.assertEqual(status, 200)
+                self.assertIn('lang="zh-CN"', raw.decode())
+                self.assertIn('href="/intake?lang=zh"', raw.decode())
+
+    def test_browser_locale_and_explicit_switch(self):
+        status, _, raw = self.request("GET", "/", headers={"Accept-Language":"en-US,en;q=0.8"})
+        self.assertEqual(status, 200)
+        self.assertIn('lang="en"', raw.decode())
+        status, _, raw = self.request("GET", "/?lang=zh", headers={"Accept-Language":"en-US"})
+        self.assertEqual(status, 200)
+        self.assertIn('lang="zh-CN"', raw.decode())
+
+    def test_invalid_locale_is_rejected(self):
+        for query in ("lang=fr", "lang=en&lang=zh", "untrusted=1"):
+            status, _, _ = self.request("GET", "/?"+query)
+            self.assertEqual(status, 400)
+
     def test_host_rebinding_blocked(self):
         status, _, _ = self.request("GET", "/", headers={"Host": "example.invalid"})
         self.assertEqual(status, 403)

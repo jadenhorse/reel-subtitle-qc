@@ -71,7 +71,7 @@ def run_intake(payload, *, compare_now=False, semantic_engine_factory=None):
         inner = semantic_html(semantic)
         body = inner.split("<main>",1)[-1].split("</main>",1)[0]
         # Avoid nested documents; the standalone report's content already escapes fields.
-        html = html.replace("<footer>", "<section><h2>可选语义复核（不覆盖规则结果）</h2>"+body+"</section><footer>",1)
+        html = html.replace("<footer>", "<section><h2>Optional semantic review (does not override rules) / 可选语义复核</h2>"+body+"</section><footer>",1)
     elif r.get("semantic_error"):
         html = html.replace("<footer>", "<section>"+e(r["semantic_error"])+"</section><footer>",1)
     return {"report": r, "html": html}

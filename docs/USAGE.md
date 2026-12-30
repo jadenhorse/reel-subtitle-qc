@@ -25,7 +25,7 @@ Open `demo-output/report/report.html`. The invented four-episode, three-language
 reelqc web --port 8765
 ```
 
-Open http://127.0.0.1:8765/ (use the printed loopback address). On macOS, the source repository also includes a double-click `Start-ReelQC.command` launcher if Python 3.10+ is installed. Click the synthetic demo button, or choose a subtitle delivery folder and contract/receipt JSON. Results are shown locally and exportable as HTML, JSON and CSV. The loopback service binds only to 127.0.0.1, checks origin and a per-launch request token, and processes uploads in a temporary directory; it sends no external requests. Web input is capped at 20 MB; use the CLI for larger authorized deliveries. Stop the server with Ctrl-C.
+Open http://127.0.0.1:8765/?lang=en (use the printed loopback address). Switch EN / 中文 from any workspace; explicit language choice persists across workspace navigation. On macOS, the source repository also includes a double-click `Start-ReelQC.command` launcher if Python 3.10+ is installed. Click the synthetic demo button, or choose a subtitle delivery folder and contract/receipt JSON. Results are shown locally and exportable as HTML, JSON and CSV. The loopback service binds only to 127.0.0.1, checks origin and a per-launch request token, and processes uploads in a temporary directory; it sends no external requests. Web input is capped at 20 MB; use the CLI for larger authorized deliveries. Stop the server with Ctrl-C.
 
 ## Audit a handoff
 
