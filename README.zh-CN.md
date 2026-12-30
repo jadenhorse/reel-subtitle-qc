@@ -4,23 +4,23 @@
 
 为短剧出海、本地化制作和买方验收设计的离线工具。批量检查多集多语种 SRT、独立复交验收、可选本地 AI 语义复核。不需要 API Key 或账号。
 
-[English](README.md) · [详细使用手册](docs/USAGE.zh-CN.md) · [质检报告](examples/report.html) · [复交验收单](examples/redelivery_receipt.html) · [模型实测](examples/benchmark/README.md)
+**[下载 v0.8.0 便携版](https://github.com/jadenhorse/reel-subtitle-qc/releases/download/v0.8.0/ReelQC-v0.8.0-Portable.zip)** · [English](README.md) · [详细使用手册](docs/USAGE.zh-CN.md) · [质检报告](examples/report.html) · [复交验收单](examples/redelivery_receipt.html) · [模型实测](examples/benchmark/README.md)
 
 ![本地合成字幕质检工作台](examples/workbench-v08-en.png)
 
 [28 秒实际操作演示](examples/quick-demo.webp)（原创虚构数据，语义复核使用真实本地模型）。
 
-## 免安装体验
+## 30 秒免安装体验
 
-需 Python 3.10 或以上，从源码目录运行：
+**[下载 v0.8.0 便携 ZIP](https://github.com/jadenhorse/reel-subtitle-qc/releases/download/v0.8.0/ReelQC-v0.8.0-Portable.zip)** · [正式发布与校验值](https://github.com/jadenhorse/reel-subtitle-qc/releases/tag/v0.8.0) · [28 秒演示视频](https://github.com/jadenhorse/reel-subtitle-qc/releases/download/v0.8.0/ReelQC-v0.8.0-quick-demo.mp4)
+
+解压后运行（需 Python 3.10 或以上）：
 
 ```sh
-python3 scripts/build-standalone.py --out ReelQC.pyz
-python3 ReelQC.pyz demo --out demo-output
-python3 ReelQC.pyz web --port 8765
+python3 ReelQC.pyz web --port 0
 ```
 
-打开终端显示的本机地址（中文可加 `?lang=zh`，英文可加 `?lang=en`），点击合成示例，或者打开 `demo-output/report/report.html`。Windows 可将 `python3` 换成 `py -3`。单文件应用不需要 pip 安装、不下载模型，文件字节可复现。也可以常规安装：`python -m pip install .`。
+打开终端显示的本机地址，选择 **EN / 中文**，点击合成示例。Windows 可将 `python3` 换成 `py -3`。单文件应用不需要 pip 安装、不下载模型，文件字节可复现。也可从源码构建：`python3 scripts/build-standalone.py --out ReelQC.pyz`。常规安装：`python -m pip install .`。
 
 | 工作区 | 对应实际需求 |
 |---|---|
@@ -41,5 +41,7 @@ python3 ReelQC.pyz web --port 8765
 内置榜单和调查均为原创虚构示例，二者独立展示。允许导入自己的同口径 CSV，比较两个日期；不凭单期数据声称趋势，不用相似度冒充预测概率。[来源和口径](examples/RADAR.md)。
 
 ## 开源参与
+
+**[首批用户反馈：供应商还需补交什么？](https://github.com/jadenhorse/reel-subtitle-qc/issues/2)** 欢迎体验虚构的部分复交验收单（实收 3/4、仍有一条漏交），指出不清楚的标签或真实工作流中的缺口。无需上传客户资料，也不要求 Star。
 
 [贡献指南](CONTRIBUTING.md) · [更新记录](CHANGELOG.md) · [发布清单](docs/RELEASE.md) · [MIT 许可](LICENSE)。请用原创或获授权的最小示例反馈问题。不要上传客户资料、私有字幕、真实验收凭证或模型权重。
