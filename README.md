@@ -6,7 +6,7 @@ A local-first subtitle delivery gate for localization producers, reviewers and i
 
 **No API key · no account · Python 3.10+ · MIT code license**
 
-[中文](README.zh-CN.md) · [Usage guide](docs/USAGE.md) · [Sample audit report](examples/report.html) · [Redelivery report](examples/redelivery_receipt.html) · [Model challenge](examples/benchmark/README.md)
+**[Download portable v0.8.0](https://github.com/jadenhorse/reel-subtitle-qc/releases/download/v0.8.0/ReelQC-v0.8.0-Portable.zip)** · [中文](README.zh-CN.md) · [Usage guide](docs/USAGE.md) · [Sample audit report](examples/report.html) · [Redelivery report](examples/redelivery_receipt.html) · [Model challenge](examples/benchmark/README.md)
 
 ![English workbench displaying an original synthetic delivery](examples/workbench-v08-en.png)
 
@@ -14,17 +14,17 @@ A local-first subtitle delivery gate for localization producers, reviewers and i
 
 ## 30-second tryout
 
-Run from an unpacked source checkout, no package installation, no network:
+**[Download v0.8.0 portable ZIP](https://github.com/jadenhorse/reel-subtitle-qc/releases/download/v0.8.0/ReelQC-v0.8.0-Portable.zip)** · [Release and checksums](https://github.com/jadenhorse/reel-subtitle-qc/releases/tag/v0.8.0) · [28-second video](https://github.com/jadenhorse/reel-subtitle-qc/releases/download/v0.8.0/ReelQC-v0.8.0-quick-demo.mp4)
+
+Extract the ZIP and run (Python 3.10+):
 
 ```sh
-python3 scripts/build-standalone.py --out ReelQC.pyz
-python3 ReelQC.pyz demo --out demo-output
-python3 ReelQC.pyz web --port 8765
+python3 ReelQC.pyz web --port 0
 ```
 
-Open `demo-output/report/report.html` or visit the printed loopback address with `?lang=en`, e.g. http://127.0.0.1:8765/?lang=en. Click **Try sample**. On Windows with Python installed, substitute `py -3` for `python3`. The portable archive is reproducible; the basic app needs only the Python standard library. It does **not** include model weights. The CLI is English; the browser supports **EN / 中文** on all four workspaces. The language switch preserves navigation; reports retain stable rule IDs and original user data.
+Open the printed loopback address, choose **EN / 中文**, and click **Try sample**. On Windows with Python installed, substitute `py -3` for `python3`. The portable archive is reproducible; the basic app needs only the Python standard library. It does **not** include model weights. The CLI is English; the browser supports **EN / 中文** on all four workspaces. The language switch preserves navigation; reports retain stable rule IDs and original user data.
 
-For an installed CLI instead: `python -m pip install .` and then `reelqc --help`.
+To build from source: `python3 scripts/build-standalone.py --out ReelQC.pyz`. For an installed CLI instead: `python -m pip install .` and then `reelqc --help`.
 
 ## Three real workflow problems
 
@@ -57,6 +57,8 @@ python3 ReelQC.pyz audit --root delivery --contract contract.json --out qc-outpu
 Adjust the contract for your actual delivery. Reports are HTML, JSON and CSV. Return code 1 means a HOLD or REVIEW; 2 means invalid input. CHECKED means enabled checks found no issues, **not** linguistic or video acceptance. [Detailed workflow, thresholds, version checks and limits](docs/USAGE.md).
 
 ## Contribute
+
+**[First-user feedback: what should the supplier resend?](https://github.com/jadenhorse/reel-subtitle-qc/issues/2)** Try the fictional partial-redelivery scenario (3/4 tracks, one missing). Tell us what is unclear or missing in a real workflow; no private files or stars required.
 
 - [Contributor guide](CONTRIBUTING.md) and [security reporting](SECURITY.md).
 - Request a rule or share a minimal **synthetic** scenario; do not upload private scripts, identifiers or real receipts.
