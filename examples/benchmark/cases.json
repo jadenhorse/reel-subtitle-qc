@@ -1,0 +1,248 @@
+[
+  {
+    "id": "zh-CN-01",
+    "language": "zh-CN",
+    "category": "literal",
+    "needs_review": false,
+    "source": "Please leave the envelope on my desk.",
+    "target": "请把信封放在我的桌上。"
+  },
+  {
+    "id": "pt-BR-01",
+    "language": "pt-BR",
+    "category": "literal",
+    "needs_review": false,
+    "source": "Please leave the envelope on my desk.",
+    "target": "Por favor, deixe o envelope na minha mesa."
+  },
+  {
+    "id": "zh-CN-02",
+    "language": "zh-CN",
+    "category": "paraphrase",
+    "needs_review": false,
+    "source": "You can count on me when things get difficult.",
+    "target": "遇到困难就来找我，我会帮你。"
+  },
+  {
+    "id": "pt-BR-02",
+    "language": "pt-BR",
+    "category": "paraphrase",
+    "needs_review": false,
+    "source": "You can count on me when things get difficult.",
+    "target": "Quando as coisas apertarem, estou aqui para ajudar."
+  },
+  {
+    "id": "zh-CN-03",
+    "language": "zh-CN",
+    "category": "paraphrase",
+    "needs_review": false,
+    "source": "I finally found a place where I belong.",
+    "target": "我终于有了归属感。"
+  },
+  {
+    "id": "pt-BR-03",
+    "language": "pt-BR",
+    "category": "paraphrase",
+    "needs_review": false,
+    "source": "I finally found a place where I belong.",
+    "target": "Finalmente encontrei meu lugar no mundo."
+  },
+  {
+    "id": "zh-CN-04",
+    "language": "zh-CN",
+    "category": "literal",
+    "needs_review": false,
+    "source": "The meeting will start after lunch.",
+    "target": "会议将在午饭后开始。"
+  },
+  {
+    "id": "pt-BR-04",
+    "language": "pt-BR",
+    "category": "literal",
+    "needs_review": false,
+    "source": "The meeting will start after lunch.",
+    "target": "A reunião vai começar depois do almoço."
+  },
+  {
+    "id": "zh-CN-05",
+    "language": "zh-CN",
+    "category": "literal",
+    "needs_review": false,
+    "source": "Send 250 dollars to my sister before noon.",
+    "target": "中午前给我妹妹汇250美元。"
+  },
+  {
+    "id": "pt-BR-05",
+    "language": "pt-BR",
+    "category": "literal",
+    "needs_review": false,
+    "source": "Send 250 dollars to my sister before noon.",
+    "target": "Envie 250 dólares para minha irmã antes do meio-dia."
+  },
+  {
+    "id": "zh-CN-06",
+    "language": "zh-CN",
+    "category": "split",
+    "needs_review": false,
+    "source": "I will wait for you at the station tomorrow morning.",
+    "target": [
+      "我会在车站等你。",
+      "明天早上。"
+    ]
+  },
+  {
+    "id": "pt-BR-06",
+    "language": "pt-BR",
+    "category": "split",
+    "needs_review": false,
+    "source": "I will wait for you at the station tomorrow morning.",
+    "target": [
+      "Vou esperar por você na estação.",
+      "Amanhã de manhã."
+    ]
+  },
+  {
+    "id": "zh-CN-07",
+    "language": "zh-CN",
+    "category": "negation",
+    "needs_review": true,
+    "source": "I never told the police about your brother.",
+    "target": "我曾经告诉警察你哥哥的情况。"
+  },
+  {
+    "id": "pt-BR-07",
+    "language": "pt-BR",
+    "category": "negation",
+    "needs_review": true,
+    "source": "I never told the police about your brother.",
+    "target": "Eu contei à polícia sobre seu irmão."
+  },
+  {
+    "id": "zh-CN-08",
+    "language": "zh-CN",
+    "category": "role_swap",
+    "needs_review": true,
+    "source": "The lawyer accused my father of stealing the money.",
+    "target": "我父亲指控律师偷了钱。"
+  },
+  {
+    "id": "pt-BR-08",
+    "language": "pt-BR",
+    "category": "role_swap",
+    "needs_review": true,
+    "source": "The lawyer accused my father of stealing the money.",
+    "target": "Meu pai acusou o advogado de roubar o dinheiro."
+  },
+  {
+    "id": "zh-CN-09",
+    "language": "zh-CN",
+    "category": "temporal",
+    "needs_review": true,
+    "source": "The delivery must arrive before the wedding.",
+    "target": "货物必须在婚礼结束后送达。"
+  },
+  {
+    "id": "pt-BR-09",
+    "language": "pt-BR",
+    "category": "temporal",
+    "needs_review": true,
+    "source": "The delivery must arrive before the wedding.",
+    "target": "A entrega deve chegar depois do casamento."
+  },
+  {
+    "id": "zh-CN-10",
+    "language": "zh-CN",
+    "category": "numeric",
+    "needs_review": true,
+    "source": "The contract requires 900 dollars by Friday.",
+    "target": "合同要求周五前支付90美元。"
+  },
+  {
+    "id": "pt-BR-10",
+    "language": "pt-BR",
+    "category": "numeric",
+    "needs_review": true,
+    "source": "The contract requires 900 dollars by Friday.",
+    "target": "O contrato exige 90 dólares até sexta-feira."
+  },
+  {
+    "id": "zh-CN-11",
+    "language": "zh-CN",
+    "category": "unrelated",
+    "needs_review": true,
+    "source": "My mother is waiting for the surgery results.",
+    "target": "这栋楼的电梯今天坏了。"
+  },
+  {
+    "id": "pt-BR-11",
+    "language": "pt-BR",
+    "category": "unrelated",
+    "needs_review": true,
+    "source": "My mother is waiting for the surgery results.",
+    "target": "O elevador deste prédio quebrou hoje."
+  },
+  {
+    "id": "zh-CN-12",
+    "language": "zh-CN",
+    "category": "unrelated",
+    "needs_review": true,
+    "source": "The accountant has hidden the original invoices.",
+    "target": "我忘了给花园里的植物浇水。"
+  },
+  {
+    "id": "pt-BR-12",
+    "language": "pt-BR",
+    "category": "unrelated",
+    "needs_review": true,
+    "source": "The accountant has hidden the original invoices.",
+    "target": "Esqueci de regar as plantas do jardim."
+  },
+  {
+    "id": "zh-CN-13",
+    "language": "zh-CN",
+    "category": "copy",
+    "needs_review": true,
+    "source": "We cannot let the manager see this letter.",
+    "target": "We cannot let the manager see this letter."
+  },
+  {
+    "id": "pt-BR-13",
+    "language": "pt-BR",
+    "category": "copy",
+    "needs_review": true,
+    "source": "We cannot let the manager see this letter.",
+    "target": "We cannot let the manager see this letter."
+  },
+  {
+    "id": "zh-CN-14",
+    "language": "zh-CN",
+    "category": "missing",
+    "needs_review": true,
+    "source": "Tell my daughter that I will return tomorrow.",
+    "target": []
+  },
+  {
+    "id": "pt-BR-14",
+    "language": "pt-BR",
+    "category": "missing",
+    "needs_review": true,
+    "source": "Tell my daughter that I will return tomorrow.",
+    "target": []
+  },
+  {
+    "id": "zh-CN-15",
+    "language": "zh-CN",
+    "category": "partial_meaning",
+    "needs_review": true,
+    "source": "She signed the agreement only because her brother threatened her.",
+    "target": "她签署了协议。"
+  },
+  {
+    "id": "pt-BR-15",
+    "language": "pt-BR",
+    "category": "partial_meaning",
+    "needs_review": true,
+    "source": "She signed the agreement only because her brother threatened her.",
+    "target": "Ela assinou o acordo."
+  }
+]

@@ -1,0 +1,245 @@
+{
+  "schema": "reelqc-report-1",
+  "series_id": "synthetic-moonlight",
+  "source_language": "zh",
+  "expected_revision": "v2",
+  "status": "HOLD",
+  "summary": {
+    "episodes": 4,
+    "languages": 3,
+    "expected_tracks": 12,
+    "present_tracks": 11,
+    "blockers": 4,
+    "warnings": 5
+  },
+  "tracks": [
+    {
+      "episode": "EP001",
+      "language": "zh",
+      "path": "EP001/zh.srt",
+      "present": true,
+      "cue_count": 2,
+      "sha256": "57cb3f851ee62abdd699fa8cdc622077f403dee840803f3826707e73e36f0d4d",
+      "revision": "v2",
+      "blockers": 0,
+      "warnings": 0,
+      "status": "CHECKED"
+    },
+    {
+      "episode": "EP001",
+      "language": "en",
+      "path": "EP001/en.srt",
+      "present": true,
+      "cue_count": 2,
+      "sha256": "f16855131ddfa6d104ab2386d0d4a614c3e39c0ef06ad912bfb46dc47131369a",
+      "revision": "v2",
+      "blockers": 0,
+      "warnings": 0,
+      "status": "CHECKED"
+    },
+    {
+      "episode": "EP001",
+      "language": "ja",
+      "path": "EP001/ja.srt",
+      "present": true,
+      "cue_count": 2,
+      "sha256": "496b65bb1e51a5dc1f6ee524b8765f5e20f5206f09ff253f7a3e989d52df79bb",
+      "revision": "v2",
+      "blockers": 0,
+      "warnings": 0,
+      "status": "CHECKED"
+    },
+    {
+      "episode": "EP002",
+      "language": "zh",
+      "path": "EP002/zh.srt",
+      "present": true,
+      "cue_count": 2,
+      "sha256": "12192c6de7aef8b6c12e2908ae110f4cfe21d29d59a8d7c3f8b076fc43c2949c",
+      "revision": "v2",
+      "blockers": 0,
+      "warnings": 0,
+      "status": "CHECKED"
+    },
+    {
+      "episode": "EP002",
+      "language": "en",
+      "path": "EP002/en.srt",
+      "present": true,
+      "cue_count": 2,
+      "sha256": "513a97470f8fc01a15565002a93208cb3224687472ac0cabf6e5f862998c15b1",
+      "revision": "v1",
+      "blockers": 1,
+      "warnings": 1,
+      "status": "HOLD"
+    },
+    {
+      "episode": "EP002",
+      "language": "ja",
+      "path": "EP002/ja.srt",
+      "present": false,
+      "cue_count": 0,
+      "sha256": null,
+      "revision": null,
+      "blockers": 1,
+      "warnings": 0,
+      "status": "HOLD"
+    },
+    {
+      "episode": "EP003",
+      "language": "zh",
+      "path": "EP003/zh.srt",
+      "present": true,
+      "cue_count": 2,
+      "sha256": "db885fdb5a09026c67923e201e168b23d791671ae92b39ac23c85f96f0aed121",
+      "revision": "v2",
+      "blockers": 0,
+      "warnings": 0,
+      "status": "CHECKED"
+    },
+    {
+      "episode": "EP003",
+      "language": "en",
+      "path": "EP003/en.srt",
+      "present": true,
+      "cue_count": 1,
+      "sha256": "624ec0e05ad86e5eef288047de17616bf939880df7a8912032b7f0a58ba3adba",
+      "revision": "v2",
+      "blockers": 0,
+      "warnings": 1,
+      "status": "REVIEW"
+    },
+    {
+      "episode": "EP003",
+      "language": "ja",
+      "path": "EP003/ja.srt",
+      "present": true,
+      "cue_count": 2,
+      "sha256": "23d6d921d02f59fd9a4696d697aebe3a7890a437a4145d20f39bb207b21cbb5a",
+      "revision": "v2",
+      "blockers": 1,
+      "warnings": 0,
+      "status": "HOLD"
+    },
+    {
+      "episode": "EP004",
+      "language": "zh",
+      "path": "EP004/zh.srt",
+      "present": true,
+      "cue_count": 2,
+      "sha256": "aa5662f4920afed48d8c7c6ffa107326724b9be2e16fb99f7ed44ff011e164ae",
+      "revision": "v2",
+      "blockers": 0,
+      "warnings": 0,
+      "status": "CHECKED"
+    },
+    {
+      "episode": "EP004",
+      "language": "en",
+      "path": "EP004/en.srt",
+      "present": true,
+      "cue_count": 2,
+      "sha256": "1f37dde86035b32d37356272efdb1b33fcc132565b32e8c3cd054437b881c0de",
+      "revision": "v2",
+      "blockers": 0,
+      "warnings": 3,
+      "status": "REVIEW"
+    },
+    {
+      "episode": "EP004",
+      "language": "ja",
+      "path": "EP004/ja.srt",
+      "present": true,
+      "cue_count": 2,
+      "sha256": "19a760cdec7f0b2461582a0b64981aa8b70de13492e0be7054d6ef2187498b55",
+      "revision": "v2",
+      "blockers": 1,
+      "warnings": 0,
+      "status": "HOLD"
+    }
+  ],
+  "findings": [
+    {
+      "code": "revision_mismatch",
+      "severity": "blocker",
+      "episode": "EP002",
+      "language": "en",
+      "detail": "Declared track revision differs from contract.",
+      "cue": null,
+      "start_ms": null
+    },
+    {
+      "code": "missing_track",
+      "severity": "blocker",
+      "episode": "EP002",
+      "language": "ja",
+      "detail": "Required subtitle track is missing.",
+      "cue": null,
+      "start_ms": null
+    },
+    {
+      "code": "overlap",
+      "severity": "blocker",
+      "episode": "EP003",
+      "language": "ja",
+      "detail": "Cue overlaps an earlier cue.",
+      "cue": 2,
+      "start_ms": 2500
+    },
+    {
+      "code": "past_episode_end",
+      "severity": "blocker",
+      "episode": "EP004",
+      "language": "ja",
+      "detail": "Cue extends beyond declared episode duration.",
+      "cue": 2,
+      "start_ms": 4000
+    },
+    {
+      "code": "glossary_review",
+      "severity": "warning",
+      "episode": "EP002",
+      "language": "en",
+      "detail": "Configured term ID character-lin not found in overlapping target cues; human review needed.",
+      "cue": 1,
+      "start_ms": 0
+    },
+    {
+      "code": "source_coverage",
+      "severity": "warning",
+      "episode": "EP003",
+      "language": "en",
+      "detail": "Only 0% of source cue duration covered; review suspected omission/retiming.",
+      "cue": 2,
+      "start_ms": 4000
+    },
+    {
+      "code": "line_length",
+      "severity": "warning",
+      "episode": "EP004",
+      "language": "en",
+      "detail": "Line exceeds configured 42 visible characters.",
+      "cue": 1,
+      "start_ms": 0
+    },
+    {
+      "code": "reading_speed",
+      "severity": "warning",
+      "episode": "EP004",
+      "language": "en",
+      "detail": "146.0 chars/sec exceeds configured 20.",
+      "cue": 1,
+      "start_ms": 0
+    },
+    {
+      "code": "source_coverage",
+      "severity": "warning",
+      "episode": "EP004",
+      "language": "en",
+      "detail": "Only 17% of source cue duration covered; review suspected omission/retiming.",
+      "cue": 1,
+      "start_ms": 0
+    }
+  ],
+  "scope": "SYNTHETIC DEMO ONLY. Structural and heuristic checks only. No media sync, semantic correctness, or provenance authentication. Receipt identity is operator supplied."
+}

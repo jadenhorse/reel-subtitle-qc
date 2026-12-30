@@ -1,0 +1,77 @@
+{
+  "status": "HOLD",
+  "rows": [
+    {
+      "supplier": "supplier-a",
+      "filename": "01_eng_FINAL.srt",
+      "episode": "E01",
+      "locale": "en-US",
+      "track": "subtitles",
+      "declared_cut": "cut-07",
+      "action": "include",
+      "note": "",
+      "status": "MAPPED",
+      "issues": [],
+      "sha256": "de20a8af023c4654958a883cc3ced16db3e4b7d2878d897ab237a45bd114af8d"
+    },
+    {
+      "supplier": "supplier-a",
+      "filename": "Episode 2 - EN.srt",
+      "episode": "E02",
+      "locale": "en-US",
+      "track": "subtitles",
+      "declared_cut": "cut-07",
+      "action": "include",
+      "note": "",
+      "status": "MAPPED",
+      "issues": [],
+      "sha256": "26769ef860fd3cdbc0a3f2a6210a374db0feb6bb192d087a181cc82b4702c912"
+    },
+    {
+      "supplier": "supplier-b",
+      "filename": "episode1 br delivered.srt",
+      "episode": "E01",
+      "locale": "pt-BR",
+      "track": "subtitles",
+      "declared_cut": "cut-07",
+      "action": "include",
+      "note": "",
+      "status": "HOLD",
+      "issues": [
+        "duplicate_slot"
+      ],
+      "sha256": "eec4241f2440773ff576c5e04d534a7e4280639309781c7f2e42298c6cae459d"
+    },
+    {
+      "supplier": "supplier-b",
+      "filename": "ep1_pt_alt.srt",
+      "episode": "E01",
+      "locale": "pt-BR",
+      "track": "subtitles",
+      "declared_cut": "cut-07",
+      "action": "include",
+      "note": "",
+      "status": "HOLD",
+      "issues": [
+        "duplicate_slot"
+      ],
+      "sha256": "956b895e425928f65aad8416fcbaa5333c025f2253f765e4b697bfa781da0e5a"
+    },
+    {
+      "supplier": "supplier-b",
+      "filename": "ep02_PT.srt",
+      "episode": "E02",
+      "locale": "pt",
+      "track": "subtitles",
+      "declared_cut": "cut-07",
+      "action": "include",
+      "note": "",
+      "status": "HOLD",
+      "issues": [
+        "exact_locale_required"
+      ],
+      "sha256": "8348e3543b4346df4ca1b9a54b54599d1d43dc724c04654a9dd1414f04e0e867"
+    }
+  ],
+  "scope": "Operator-declared mapping; picture cut and translation not verified."
+}

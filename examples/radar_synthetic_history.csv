@@ -1,0 +1,9 @@
+observed_date,platform,market,list_name,rank_kind,tag_basis,title_id,title,position,tags,display_counter,source_url,tag_source_url
+2026-12-01,SYNTHETIC,虚构演示市场,虚构 TOP4,ranked_display,user,S1,示例甲,1,Romance,,,
+2026-12-01,SYNTHETIC,虚构演示市场,虚构 TOP4,ranked_display,user,S2,示例乙,2,Family,,,
+2026-12-01,SYNTHETIC,虚构演示市场,虚构 TOP4,ranked_display,user,S3,示例丙,3,Romance|CEO,,,
+2026-12-01,SYNTHETIC,虚构演示市场,虚构 TOP4,ranked_display,user,S4,示例丁,4,Fantasy,,,
+2026-12-08,SYNTHETIC,虚构演示市场,虚构 TOP4,ranked_display,user,S1,示例甲,1,Romance,,,
+2026-12-08,SYNTHETIC,虚构演示市场,虚构 TOP4,ranked_display,user,S2,示例乙,2,Family|Revenge,,,
+2026-12-08,SYNTHETIC,虚构演示市场,虚构 TOP4,ranked_display,user,S5,示例戊,3,Hidden Identity|Revenge,,,
+2026-12-08,SYNTHETIC,虚构演示市场,虚构 TOP4,ranked_display,user,S6,示例己,4,Hidden Identity|Revenge,,,

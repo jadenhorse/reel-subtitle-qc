@@ -1,0 +1,310 @@
+{
+  "schema": "reelqc-redelivery-1",
+  "series_id": "synthetic-redelivery",
+  "ruleset": "reelqc-structural-1",
+  "contract_sha256": "7b080916f885534ee30c61ac5070a2a57f5fb80019e2bee87e5c54f75ee2e093",
+  "base_batch": "A",
+  "incoming_batch": "B",
+  "mode": "patch",
+  "status": "CHECKED",
+  "summary": {
+    "slots": 4,
+    "previous_present": 3,
+    "effective_present": 4,
+    "transitions": {
+      "fixed": 1,
+      "newly_supplied": 1,
+      "unchanged": 2
+    },
+    "blockers": 0,
+    "warnings": 0
+  },
+  "changes": [
+    {
+      "episode": "E01",
+      "language": "en-US",
+      "content": "unchanged",
+      "transition": "unchanged",
+      "previous_status": "CHECKED",
+      "current_status": "CHECKED",
+      "previous_sha256": "f44dafd8411d503e0eb1c22e855f18b6fee290f39d5702d81dc2c40b7cf44dfe",
+      "current_sha256": "f44dafd8411d503e0eb1c22e855f18b6fee290f39d5702d81dc2c40b7cf44dfe",
+      "incoming": false,
+      "prior_findings": [],
+      "current_findings": [],
+      "no_longer_detected": [],
+      "newly_detected": []
+    },
+    {
+      "episode": "E01",
+      "language": "es-419",
+      "content": "replaced",
+      "transition": "fixed",
+      "previous_status": "HOLD",
+      "current_status": "CHECKED",
+      "previous_sha256": "ef3c0331eb26cf2313b1843d8b116200e432faa7162c1abe7471c1e87336608a",
+      "current_sha256": "a34e4287731b8bd2177ec66a5138d670bd57a7f9da39f574df07d0cc3770d41c",
+      "incoming": true,
+      "prior_findings": [
+        {
+          "code": "overlap",
+          "severity": "blocker",
+          "episode": "E01",
+          "language": "es-419",
+          "detail": "Cue overlaps an earlier cue.",
+          "cue": 2,
+          "start_ms": 3000
+        }
+      ],
+      "current_findings": [],
+      "no_longer_detected": [
+        {
+          "code": "overlap",
+          "severity": "blocker",
+          "episode": "E01",
+          "language": "es-419",
+          "detail": "Cue overlaps an earlier cue.",
+          "cue": 2,
+          "start_ms": 3000
+        }
+      ],
+      "newly_detected": []
+    },
+    {
+      "episode": "E02",
+      "language": "en-US",
+      "content": "unchanged",
+      "transition": "unchanged",
+      "previous_status": "CHECKED",
+      "current_status": "CHECKED",
+      "previous_sha256": "26769ef860fd3cdbc0a3f2a6210a374db0feb6bb192d087a181cc82b4702c912",
+      "current_sha256": "26769ef860fd3cdbc0a3f2a6210a374db0feb6bb192d087a181cc82b4702c912",
+      "incoming": false,
+      "prior_findings": [],
+      "current_findings": [],
+      "no_longer_detected": [],
+      "newly_detected": []
+    },
+    {
+      "episode": "E02",
+      "language": "es-419",
+      "content": "newly_supplied",
+      "transition": "newly_supplied",
+      "previous_status": "HOLD",
+      "current_status": "CHECKED",
+      "previous_sha256": null,
+      "current_sha256": "16122c0bd9c31aba085788ece5312d745f5afef4537828bf09ef7d3470af1c03",
+      "incoming": true,
+      "prior_findings": [
+        {
+          "code": "missing_track",
+          "severity": "blocker",
+          "episode": "E02",
+          "language": "es-419",
+          "detail": "Required subtitle track is missing.",
+          "cue": null,
+          "start_ms": null
+        }
+      ],
+      "current_findings": [],
+      "no_longer_detected": [
+        {
+          "code": "missing_track",
+          "severity": "blocker",
+          "episode": "E02",
+          "language": "es-419",
+          "detail": "Required subtitle track is missing.",
+          "cue": null,
+          "start_ms": null
+        }
+      ],
+      "newly_detected": []
+    }
+  ],
+  "prior_report": {
+    "schema": "reelqc-report-1",
+    "series_id": "synthetic-redelivery",
+    "source_language": "en-US",
+    "expected_revision": null,
+    "status": "HOLD",
+    "summary": {
+      "episodes": 2,
+      "languages": 2,
+      "expected_tracks": 4,
+      "present_tracks": 3,
+      "blockers": 2,
+      "warnings": 0
+    },
+    "tracks": [
+      {
+        "episode": "E01",
+        "language": "en-US",
+        "path": "E01/en-US.srt",
+        "present": true,
+        "cue_count": 2,
+        "sha256": "f44dafd8411d503e0eb1c22e855f18b6fee290f39d5702d81dc2c40b7cf44dfe",
+        "revision": null,
+        "blockers": 0,
+        "warnings": 0,
+        "status": "CHECKED"
+      },
+      {
+        "episode": "E01",
+        "language": "es-419",
+        "path": "E01/es-419.srt",
+        "present": true,
+        "cue_count": 2,
+        "sha256": "ef3c0331eb26cf2313b1843d8b116200e432faa7162c1abe7471c1e87336608a",
+        "revision": null,
+        "blockers": 1,
+        "warnings": 0,
+        "status": "HOLD"
+      },
+      {
+        "episode": "E02",
+        "language": "en-US",
+        "path": "E02/en-US.srt",
+        "present": true,
+        "cue_count": 1,
+        "sha256": "26769ef860fd3cdbc0a3f2a6210a374db0feb6bb192d087a181cc82b4702c912",
+        "revision": null,
+        "blockers": 0,
+        "warnings": 0,
+        "status": "CHECKED"
+      },
+      {
+        "episode": "E02",
+        "language": "es-419",
+        "path": "E02/es-419.srt",
+        "present": false,
+        "cue_count": 0,
+        "sha256": null,
+        "revision": null,
+        "blockers": 1,
+        "warnings": 0,
+        "status": "HOLD"
+      }
+    ],
+    "findings": [
+      {
+        "code": "overlap",
+        "severity": "blocker",
+        "episode": "E01",
+        "language": "es-419",
+        "detail": "Cue overlaps an earlier cue.",
+        "cue": 2,
+        "start_ms": 3000
+      },
+      {
+        "code": "missing_track",
+        "severity": "blocker",
+        "episode": "E02",
+        "language": "es-419",
+        "detail": "Required subtitle track is missing.",
+        "cue": null,
+        "start_ms": null
+      }
+    ],
+    "scope": "Structural and heuristic checks only. No media sync, semantic correctness, or provenance authentication. Receipt identity is operator supplied."
+  },
+  "current_report": {
+    "schema": "reelqc-report-1",
+    "series_id": "synthetic-redelivery",
+    "source_language": "en-US",
+    "expected_revision": null,
+    "status": "CHECKED",
+    "summary": {
+      "episodes": 2,
+      "languages": 2,
+      "expected_tracks": 4,
+      "present_tracks": 4,
+      "blockers": 0,
+      "warnings": 0
+    },
+    "tracks": [
+      {
+        "episode": "E01",
+        "language": "en-US",
+        "path": "E01/en-US.srt",
+        "present": true,
+        "cue_count": 2,
+        "sha256": "f44dafd8411d503e0eb1c22e855f18b6fee290f39d5702d81dc2c40b7cf44dfe",
+        "revision": null,
+        "blockers": 0,
+        "warnings": 0,
+        "status": "CHECKED"
+      },
+      {
+        "episode": "E01",
+        "language": "es-419",
+        "path": "E01/es-419.srt",
+        "present": true,
+        "cue_count": 2,
+        "sha256": "a34e4287731b8bd2177ec66a5138d670bd57a7f9da39f574df07d0cc3770d41c",
+        "revision": null,
+        "blockers": 0,
+        "warnings": 0,
+        "status": "CHECKED"
+      },
+      {
+        "episode": "E02",
+        "language": "en-US",
+        "path": "E02/en-US.srt",
+        "present": true,
+        "cue_count": 1,
+        "sha256": "26769ef860fd3cdbc0a3f2a6210a374db0feb6bb192d087a181cc82b4702c912",
+        "revision": null,
+        "blockers": 0,
+        "warnings": 0,
+        "status": "CHECKED"
+      },
+      {
+        "episode": "E02",
+        "language": "es-419",
+        "path": "E02/es-419.srt",
+        "present": true,
+        "cue_count": 1,
+        "sha256": "16122c0bd9c31aba085788ece5312d745f5afef4537828bf09ef7d3470af1c03",
+        "revision": null,
+        "blockers": 0,
+        "warnings": 0,
+        "status": "CHECKED"
+      }
+    ],
+    "findings": [],
+    "scope": "Structural and heuristic checks only. No media sync, semantic correctness, or provenance authentication. Receipt identity is operator supplied."
+  },
+  "effective_manifest": {
+    "schema": "reelqc-batch-1",
+    "series_id": "synthetic-redelivery",
+    "ruleset": "reelqc-structural-1",
+    "contract_sha256": "7b080916f885534ee30c61ac5070a2a57f5fb80019e2bee87e5c54f75ee2e093",
+    "batch_id": "B",
+    "mode": "full",
+    "parent_id": "A",
+    "parent_sha256": "4df12e71ac86a639bd4c658a04f271e6d61a279b2ce86e5344380d7145e391e4",
+    "tracks": [
+      {
+        "episode": "E01",
+        "language": "en-US",
+        "sha256": "f44dafd8411d503e0eb1c22e855f18b6fee290f39d5702d81dc2c40b7cf44dfe"
+      },
+      {
+        "episode": "E01",
+        "language": "es-419",
+        "sha256": "a34e4287731b8bd2177ec66a5138d670bd57a7f9da39f574df07d0cc3770d41c"
+      },
+      {
+        "episode": "E02",
+        "language": "en-US",
+        "sha256": "26769ef860fd3cdbc0a3f2a6210a374db0feb6bb192d087a181cc82b4702c912"
+      },
+      {
+        "episode": "E02",
+        "language": "es-419",
+        "sha256": "16122c0bd9c31aba085788ece5312d745f5afef4537828bf09ef7d3470af1c03"
+      }
+    ]
+  },
+  "scope": "SYNTHETIC EXAMPLE ONLY. Technical re-audit against unchanged rules; not buyer sign-off or semantic translation/media approval. Manifests are operator populated, not authenticated."
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "reelqc-receipt-1",
+  "series_id": "synthetic-moonlight",
+  "tracks": [
+    {
+      "episode": "EP001",
+      "language": "zh",
+      "revision": "v2",
+      "sha256": "57cb3f851ee62abdd699fa8cdc622077f403dee840803f3826707e73e36f0d4d"
+    },
+    {
+      "episode": "EP001",
+      "language": "en",
+      "revision": "v2",
+      "sha256": "f16855131ddfa6d104ab2386d0d4a614c3e39c0ef06ad912bfb46dc47131369a"
+    },
+    {
+      "episode": "EP001",
+      "language": "ja",
+      "revision": "v2",
+      "sha256": "496b65bb1e51a5dc1f6ee524b8765f5e20f5206f09ff253f7a3e989d52df79bb"
+    },
+    {
+      "episode": "EP002",
+      "language": "zh",
+      "revision": "v2",
+      "sha256": "12192c6de7aef8b6c12e2908ae110f4cfe21d29d59a8d7c3f8b076fc43c2949c"
+    },
+    {
+      "episode": "EP002",
+      "language": "en",
+      "revision": "v1",
+      "sha256": "513a97470f8fc01a15565002a93208cb3224687472ac0cabf6e5f862998c15b1"
+    },
+    {
+      "episode": "EP003",
+      "language": "zh",
+      "revision": "v2",
+      "sha256": "db885fdb5a09026c67923e201e168b23d791671ae92b39ac23c85f96f0aed121"
+    },
+    {
+      "episode": "EP003",
+      "language": "en",
+      "revision": "v2",
+      "sha256": "624ec0e05ad86e5eef288047de17616bf939880df7a8912032b7f0a58ba3adba"
+    },
+    {
+      "episode": "EP003",
+      "language": "ja",
+      "revision": "v2",
+      "sha256": "23d6d921d02f59fd9a4696d697aebe3a7890a437a4145d20f39bb207b21cbb5a"
+    },
+    {
+      "episode": "EP004",
+      "language": "zh",
+      "revision": "v2",
+      "sha256": "aa5662f4920afed48d8c7c6ffa107326724b9be2e16fb99f7ed44ff011e164ae"
+    },
+    {
+      "episode": "EP004",
+      "language": "en",
+      "revision": "v2",
+      "sha256": "1f37dde86035b32d37356272efdb1b33fcc132565b32e8c3cd054437b881c0de"
+    },
+    {
+      "episode": "EP004",
+      "language": "ja",
+      "revision": "v2",
+      "sha256": "19a760cdec7f0b2461582a0b64981aa8b70de13492e0be7054d6ef2187498b55"
+    }
+  ]
+}

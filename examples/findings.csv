@@ -1,0 +1,10 @@
+﻿severity,episode,language,cue,start_ms,code,detail
+blocker,EP002,en,,,revision_mismatch,Declared track revision differs from contract.
+blocker,EP002,ja,,,missing_track,Required subtitle track is missing.
+blocker,EP003,ja,2,2500,overlap,Cue overlaps an earlier cue.
+blocker,EP004,ja,2,4000,past_episode_end,Cue extends beyond declared episode duration.
+warning,EP002,en,1,0,glossary_review,Configured term ID character-lin not found in overlapping target cues; human review needed.
+warning,EP003,en,2,4000,source_coverage,Only 0% of source cue duration covered; review suspected omission/retiming.
+warning,EP004,en,1,0,line_length,Line exceeds configured 42 visible characters.
+warning,EP004,en,1,0,reading_speed,146.0 chars/sec exceeds configured 20.
+warning,EP004,en,1,0,source_coverage,Only 17% of source cue duration covered; review suspected omission/retiming.

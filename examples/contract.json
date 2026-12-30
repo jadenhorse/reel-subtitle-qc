@@ -1,0 +1,48 @@
+{
+  "schema": "reelqc-contract-1",
+  "series_id": "synthetic-moonlight",
+  "episodes": [
+    "EP001",
+    "EP002",
+    "EP003",
+    "EP004"
+  ],
+  "source_language": "zh",
+  "expected_revision": "v2",
+  "languages": {
+    "zh": {
+      "max_cps": 12,
+      "max_line_chars": 18
+    },
+    "en": {
+      "max_cps": 20,
+      "max_line_chars": 42
+    },
+    "ja": {
+      "max_cps": 12,
+      "max_line_chars": 20
+    }
+  },
+  "episode_duration_ms": {
+    "EP001": 10000,
+    "EP002": 10000,
+    "EP003": 10000,
+    "EP004": 10000
+  },
+  "min_source_coverage": 0.65,
+  "glossary": [
+    {
+      "id": "character-lin",
+      "source": "林遥",
+      "targets": {
+        "en": [
+          "Lin Yao"
+        ],
+        "ja": [
+          "リン・ヤオ",
+          "林遥"
+        ]
+      }
+    }
+  ]
+}

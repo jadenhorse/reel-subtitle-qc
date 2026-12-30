@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reel-subtitle-qc"
+version = "0.7.0"
+description = "Offline multi-episode, multilingual subtitle delivery acceptance"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.optional-dependencies]
+semantic = ["numpy>=1.24", "onnxruntime>=1.18", "tokenizers>=0.20"]
+
+[project.scripts]
+reelqc = "reelqc.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

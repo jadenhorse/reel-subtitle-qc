@@ -1,0 +1,260 @@
+{
+  "schema": "reelqc-semantic-1",
+  "ruleset": "reelqc-semantic-1",
+  "series_id": "synthetic-semantic-review",
+  "source_language": "en-US",
+  "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2@86741b4e / int8-arm64",
+  "model_sha256": "783fea82d71a58179b830a4dbd2d58447e640609e98eedf9ffa12622d375a672",
+  "tokenizer_sha256": "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8",
+  "threshold": 0.48,
+  "limit": 500,
+  "summary": {
+    "total_windows": 12,
+    "examined_windows": 12,
+    "model_scored": 11,
+    "review_windows": 3,
+    "no_signal_windows": 9,
+    "omitted_by_limit": 0,
+    "skipped_track_pairs": 0,
+    "reason_counts": {
+      "no_aligned_target": 1,
+      "numeric_change_candidate": 1,
+      "semantic_mismatch_candidate": 1
+    }
+  },
+  "track_pairs_skipped": [],
+  "windows": [
+    {
+      "episode": "E01",
+      "language": "zh-CN",
+      "start_ms": 0,
+      "end_ms": 3000,
+      "source_cues": [
+        1
+      ],
+      "target_cues": [
+        1
+      ],
+      "coverage": 1.0,
+      "similarity": 0.9853,
+      "reasons": [],
+      "state": "NO_SIGNAL"
+    },
+    {
+      "episode": "E01",
+      "language": "zh-CN",
+      "start_ms": 4000,
+      "end_ms": 7000,
+      "source_cues": [
+        2
+      ],
+      "target_cues": [
+        2
+      ],
+      "coverage": 1.0,
+      "similarity": 0.8821,
+      "reasons": [],
+      "state": "NO_SIGNAL"
+    },
+    {
+      "episode": "E01",
+      "language": "zh-CN",
+      "start_ms": 8000,
+      "end_ms": 11000,
+      "source_cues": [
+        3
+      ],
+      "target_cues": [
+        3
+      ],
+      "coverage": 1.0,
+      "similarity": 0.0505,
+      "reasons": [
+        "semantic_mismatch_candidate"
+      ],
+      "state": "REVIEW"
+    },
+    {
+      "episode": "E01",
+      "language": "zh-CN",
+      "start_ms": 12000,
+      "end_ms": 15000,
+      "source_cues": [
+        4
+      ],
+      "target_cues": [],
+      "coverage": 0.0,
+      "similarity": null,
+      "reasons": [
+        "no_aligned_target"
+      ],
+      "state": "REVIEW"
+    },
+    {
+      "episode": "E01",
+      "language": "zh-CN",
+      "start_ms": 16000,
+      "end_ms": 20000,
+      "source_cues": [
+        5
+      ],
+      "target_cues": [
+        4,
+        5
+      ],
+      "coverage": 1.0,
+      "similarity": 0.8873,
+      "reasons": [],
+      "state": "NO_SIGNAL"
+    },
+    {
+      "episode": "E01",
+      "language": "zh-CN",
+      "start_ms": 21000,
+      "end_ms": 24000,
+      "source_cues": [
+        6
+      ],
+      "target_cues": [
+        6
+      ],
+      "coverage": 1.0,
+      "similarity": 0.7804,
+      "reasons": [
+        "numeric_change_candidate"
+      ],
+      "state": "REVIEW"
+    },
+    {
+      "episode": "E01",
+      "language": "pt-BR",
+      "start_ms": 0,
+      "end_ms": 3000,
+      "source_cues": [
+        1
+      ],
+      "target_cues": [
+        1
+      ],
+      "coverage": 1.0,
+      "similarity": 0.995,
+      "reasons": [],
+      "state": "NO_SIGNAL"
+    },
+    {
+      "episode": "E01",
+      "language": "pt-BR",
+      "start_ms": 4000,
+      "end_ms": 7000,
+      "source_cues": [
+        2
+      ],
+      "target_cues": [
+        2
+      ],
+      "coverage": 1.0,
+      "similarity": 0.9895,
+      "reasons": [],
+      "state": "NO_SIGNAL"
+    },
+    {
+      "episode": "E01",
+      "language": "pt-BR",
+      "start_ms": 8000,
+      "end_ms": 11000,
+      "source_cues": [
+        3
+      ],
+      "target_cues": [
+        3
+      ],
+      "coverage": 1.0,
+      "similarity": 0.6656,
+      "reasons": [],
+      "state": "NO_SIGNAL"
+    },
+    {
+      "episode": "E01",
+      "language": "pt-BR",
+      "start_ms": 12000,
+      "end_ms": 15000,
+      "source_cues": [
+        4
+      ],
+      "target_cues": [
+        4
+      ],
+      "coverage": 1.0,
+      "similarity": 0.9806,
+      "reasons": [],
+      "state": "NO_SIGNAL"
+    },
+    {
+      "episode": "E01",
+      "language": "pt-BR",
+      "start_ms": 16000,
+      "end_ms": 20000,
+      "source_cues": [
+        5
+      ],
+      "target_cues": [
+        5
+      ],
+      "coverage": 1.0,
+      "similarity": 0.9802,
+      "reasons": [],
+      "state": "NO_SIGNAL"
+    },
+    {
+      "episode": "E01",
+      "language": "pt-BR",
+      "start_ms": 21000,
+      "end_ms": 24000,
+      "source_cues": [
+        6
+      ],
+      "target_cues": [
+        6
+      ],
+      "coverage": 1.0,
+      "similarity": 0.9733,
+      "reasons": [],
+      "state": "NO_SIGNAL"
+    }
+  ],
+  "scope": "SYNTHETIC EXAMPLE ONLY. Review candidates only. Similarity is not translation accuracy/probability. No signal is not approval. Model and threshold are not calibrated for all languages or genre; time alignment can be wrong. No subtitle text in the report.",
+  "structural_status": "REVIEW",
+  "structural_summary": {
+    "episodes": 1,
+    "languages": 3,
+    "expected_tracks": 3,
+    "present_tracks": 3,
+    "blockers": 0,
+    "warnings": 1
+  },
+  "screening_state": "REVIEW",
+  "contract_sha256": "e489d921efe539babc2674d9a19f14f63c4670bc48a2c3332407c220ec3d8a76",
+  "tracks": [
+    {
+      "episode": "E01",
+      "language": "en-US",
+      "present": true,
+      "sha256": "d52fd22b9189595f7c58a068daed3bf79b5df0684eaac17fffa1af13cae6cf92",
+      "status": "CHECKED"
+    },
+    {
+      "episode": "E01",
+      "language": "zh-CN",
+      "present": true,
+      "sha256": "8c19cc7201dbc0385c9273d304e0d6755bf9f31941336430032c903e5c355231",
+      "status": "REVIEW"
+    },
+    {
+      "episode": "E01",
+      "language": "pt-BR",
+      "present": true,
+      "sha256": "ae76a38bfed0ab6f7b76ea55def6d8cc05ef93b1da8cdcfe7000155f7863e05e",
+      "status": "CHECKED"
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "schema": "reelqc-script-signals-1",
+  "input_sha256": "28737dcd072323deedf9a0d941d316bb42470f51669867345407314fb660d2ad",
+  "mode": "timed",
+  "units": 8,
+  "opening_label": "前10秒字幕线索",
+  "ending_label": "最后10秒字幕线索",
+  "opening_units": 4,
+  "ending_units": 3,
+  "signals": [
+    {
+      "signal": "conflict",
+      "label": "冲突线索",
+      "units": 3,
+      "opening_units": 1,
+      "ending_units": 1,
+      "per_10_units": 3.75
+    },
+    {
+      "signal": "reveal",
+      "label": "反转 / 揭晓线索",
+      "units": 2,
+      "opening_units": 1,
+      "ending_units": 1,
+      "per_10_units": 2.5
+    },
+    {
+      "signal": "suspense",
+      "label": "悬念线索",
+      "units": 4,
+      "opening_units": 3,
+      "ending_units": 1,
+      "per_10_units": 5.0
+    },
+    {
+      "signal": "emotion",
+      "label": "情绪 / 关系线索",
+      "units": 3,
+      "opening_units": 1,
+      "ending_units": 1,
+      "per_10_units": 3.75
+    }
+  ],
+  "role_mentions": [
+    {
+      "category": "家庭关系",
+      "units": 2,
+      "matched_terms": [
+        "丈夫",
+        "爸爸"
+      ]
+    },
+    {
+      "category": "职场权力",
+      "units": 3,
+      "matched_terms": [
+        "助理",
+        "总裁",
+        "继承人"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "signal": "conflict",
+      "label": "冲突线索",
+      "unit": 1,
+      "start_ms": 0,
+      "matches": [
+        "解雇"
+      ],
+      "opening": true,
+      "ending": false
+    },
+    {
+      "signal": "reveal",
+      "label": "反转 / 揭晓线索",
+      "unit": 2,
+      "start_ms": 2000,
+      "matches": [
+        "其实",
+        "继承人"
+      ],
+      "opening": true,
+      "ending": false
+    },
+    {
+      "signal": "suspense",
+      "label": "悬念线索",
+      "unit": 2,
+      "start_ms": 2000,
+      "matches": [
+        "？"
+      ],
+      "opening": true,
+      "ending": false
+    },
+    {
+      "signal": "suspense",
+      "label": "悬念线索",
+      "unit": 3,
+      "start_ms": 4500,
+      "matches": [
+        "为什么",
+        "？"
+      ],
+      "opening": true,
+      "ending": false
+    },
+    {
+      "signal": "emotion",
+      "label": "情绪 / 关系线索",
+      "unit": 4,
+      "start_ms": 8000,
+      "matches": [
+        "爸爸"
+      ],
+      "opening": true,
+      "ending": false
+    },
+    {
+      "signal": "suspense",
+      "label": "悬念线索",
+      "unit": 4,
+      "start_ms": 8000,
+      "matches": [
+        "证据",
+        "失踪"
+      ],
+      "opening": true,
+      "ending": false
+    },
+    {
+      "signal": "conflict",
+      "label": "冲突线索",
+      "unit": 5,
+      "start_ms": 12000,
+      "matches": [
+        "背叛"
+      ],
+      "opening": false,
+      "ending": false
+    },
+    {
+      "signal": "emotion",
+      "label": "情绪 / 关系线索",
+      "unit": 5,
+      "start_ms": 12000,
+      "matches": [
+        "原谅"
+      ],
+      "opening": false,
+      "ending": false
+    },
+    {
+      "signal": "conflict",
+      "label": "冲突线索",
+      "unit": 6,
+      "start_ms": 16000,
+      "matches": [
+        "离婚"
+      ],
+      "opening": false,
+      "ending": true
+    },
+    {
+      "signal": "emotion",
+      "label": "情绪 / 关系线索",
+      "unit": 6,
+      "start_ms": 16000,
+      "matches": [
+        "丈夫"
+      ],
+      "opening": false,
+      "ending": true
+    },
+    {
+      "signal": "reveal",
+      "label": "反转 / 揭晓线索",
+      "unit": 8,
+      "start_ms": 24000,
+      "matches": [
+        "继承人"
+      ],
+      "opening": false,
+      "ending": true
+    },
+    {
+      "signal": "suspense",
+      "label": "悬念线索",
+      "unit": 8,
+      "start_ms": 24000,
+      "matches": [
+        "是谁",
+        "到底",
+        "等等",
+        "？"
+      ],
+      "opening": false,
+      "ending": true
+    }
+  ],
+  "evidence_omitted": 0,
+  "model": {
+    "status": "scored",
+    "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2@86741b4e / int8-arm64",
+    "sampled_units": 8,
+    "selected_units": 8,
+    "candidates": [
+      {
+        "tag": "隐藏身份",
+        "max_similarity": 0.5321,
+        "mean_similarity": 0.1895,
+        "best_unit": 8,
+        "scored_units": 8
+      },
+      {
+        "tag": "女性主角 / 成长",
+        "max_similarity": 0.3403,
+        "mean_similarity": 0.1705,
+        "best_unit": 6,
+        "scored_units": 8
+      },
+      {
+        "tag": "家庭关系",
+        "max_similarity": 0.3495,
+        "mean_similarity": 0.1416,
+        "best_unit": 6,
+        "scored_units": 8
+      },
+      {
+        "tag": "富豪 / 总裁",
+        "max_similarity": 0.3691,
+        "mean_similarity": 0.1343,
+        "best_unit": 8,
+        "scored_units": 8
+      },
+      {
+        "tag": "复仇逆袭",
+        "max_similarity": 0.2779,
+        "mean_similarity": 0.1267,
+        "best_unit": 8,
+        "scored_units": 8
+      }
+    ],
+    "scope": "Similarity to invented genre descriptions, not probability or confirmed genre. Human review required; mean cosine is an exploratory ordering only."
+  },
+  "suggestions": [
+    "开头已命中冲突或揭晓线索；用两版开场做等预算测试，不把关键词当作留存。",
+    "结尾存在悬念或揭晓线索；人工确认反转是否铺垫合理、是否推动下一集。",
+    "选题验证须收集曝光、独立观看、首集留存、付费转化、成本；没有这些数据不输出爆款概率。"
+  ],
+  "scope": "Heuristic keyword markers, not verified plot twists, characters/relationship graph, acting, visual hook, or outcome. No original dialogue in results."
+}
