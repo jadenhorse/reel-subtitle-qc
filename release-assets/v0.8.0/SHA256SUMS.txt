@@ -1,0 +1,4 @@
+55023ec7ed60bbe2275adc11d822919ce75aaeaa5e0b860f87a8ba6b66ee580c  ReelQC-v0.8.0-Portable.zip
+954161a9bcb0d4eb75d94fcf693592258aaf7b2ee9e74b8035e19579f777d0ef  ReelQC-v0.8.0-Source.zip
+21eb4c14ba08edfe5b2fa1ea75b9735e5c9c059486f2d04b32303ddbcd49be5b  ReelQC-v0.8.0-quick-demo.mp4
+38e3c210524cb6337aac62ea8e88f3794a7309404376b7d0912073bdaff65ae8  ReelQC.pyz

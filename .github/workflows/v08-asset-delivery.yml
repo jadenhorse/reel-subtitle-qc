@@ -1,0 +1,46 @@
+name: Upload verified v0.8.0 release assets
+on:
+  push:
+    branches: [release/v0.8.0-asset-delivery]
+permissions:
+  contents: write
+jobs:
+  upload:
+    if: github.repository == 'jadenhorse/reel-subtitle-qc'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify artifacts and upload only to the existing draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo=jadenhorse/reel-subtitle-qc
+          expected=95b6eef8d2dcae0ab84c43571767afde01eba0a1
+          test "$(gh api "repos/$repo/git/ref/heads/main" --jq '.object.sha')" = "$expected"
+          cd release-assets/v0.8.0
+          sha256sum -c SHA256SUMS.txt
+          echo '5db0d89d3f7f9c17d2ee5fa55abfaa5fd8901dac58db6bba408f4c1138b2df50  SHA256SUMS.txt' | sha256sum -c -
+          python3 -I ReelQC.pyz --version | grep -F '0.8.0'
+          id="$(gh api --paginate "repos/$repo/releases?per_page=100" --jq '.[] | select(.tag_name == "v0.8.0" and .draft == true and .target_commitish == "main") | .id')"
+          [[ "$id" =~ ^[0-9]+$ ]]
+          for name in ReelQC-v0.8.0-Portable.zip ReelQC-v0.8.0-Source.zip ReelQC-v0.8.0-quick-demo.mp4 ReelQC.pyz SHA256SUMS.txt; do
+            digest="sha256:$(sha256sum "$name" | cut -d ' ' -f1)"
+            asset="$(gh api "repos/$repo/releases/$id/assets" --jq ".[] | select(.name == \"$name\") | .digest")"
+            if [[ -n "$asset" ]]; then
+              test "$asset" = "$digest"
+              continue
+            fi
+            curl --fail-with-body --silent --show-error --max-time 90 \
+              -X POST -H "Authorization: Bearer $GH_TOKEN" \
+              -H 'Accept: application/vnd.github+json' \
+              -H 'Content-Type: application/octet-stream' \
+              --data-binary "@$name" \
+              "https://uploads.github.com/repos/$repo/releases/$id/assets?name=$name" |
+              jq -e --arg digest "$digest" --arg name "$name" '.name == $name and .digest == $digest and .state == "uploaded"'
+          done
+          gh api "repos/$repo/releases/$id" --jq '{tag_name, draft, assets: [.assets[] | {name, digest, size, state}]}'
