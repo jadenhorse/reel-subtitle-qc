@@ -280,15 +280,21 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.allowed_host():
             return self.error_json(HTTPStatus.FORBIDDEN, "Use the printed loopback URL.")
-        if self.path not in ("/", "/intake", "/semantic", "/radar"):
+        route, _, query = self.path.partition("?")
+        if route not in ("/", "/intake", "/semantic", "/radar"):
             return self.error_json(HTTPStatus.NOT_FOUND, "Not found.")
+        if query and query not in ("lang=en", "lang=zh"):
+            return self.error_json(HTTPStatus.BAD_REQUEST, "Unsupported language query.")
+        # Explicit query wins, otherwise preserve Chinese browsers and use English for other browser locales.
+        preferred = self.headers.get("Accept-Language", "").split(",", 1)[0].lower()
+        language = query[-2:] if query else ("zh" if not preferred or preferred.startswith("zh") else "en")
         nonce = secrets.token_urlsafe(18)
         from .intake_web import PAGE as INTAKE_PAGE
         from .semantic_web import PAGE as SEMANTIC_PAGE
         from .radar_web import PAGE as RADAR_PAGE
-        template = {"/":PAGE,"/intake":INTAKE_PAGE,"/semantic":SEMANTIC_PAGE,"/radar":RADAR_PAGE}[self.path]
+        template = {"/":PAGE,"/intake":INTAKE_PAGE,"/semantic":SEMANTIC_PAGE,"/radar":RADAR_PAGE}[route]
         from .ui_theme import render_shell
-        page = render_shell(template,self.path).replace("__TOKEN__", self.server.token).replace("__NONCE__", nonce)
+        page = render_shell(template,route,language).replace("__TOKEN__", self.server.token).replace("__NONCE__", nonce)
         csp = f"default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-{nonce}'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
         self.send_data(HTTPStatus.OK, "text/html; charset=utf-8", page.encode("utf-8"), csp)
 

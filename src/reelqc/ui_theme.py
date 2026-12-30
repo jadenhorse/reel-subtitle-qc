@@ -52,7 +52,7 @@ label{color:var(--muted);font-weight:550}input,select,textarea,.toolbar input,.t
 """
 
 
-def render_shell(page, path):
+def render_shell(page, path, language="zh"):
     routes = [("/", "单批质检", "audit"), ("/intake", "复交验收", "clipboard"), ("/semantic", "AI 语义复核", "ai"), ("/radar", "选题雷达", "radar")]
     label = dict((route,text) for route,text,_ in routes)[path]
     nav = "".join(f'<a href="{route}"'+(' aria-current="page"' if route==path else '')+f'>{icon(kind)}<span>{text}</span></a>' for route,text,kind in routes)
@@ -69,4 +69,31 @@ def render_shell(page, path):
         svg=icon(name,filled=token=="__ICON_RUN__")
         if token=="__ICON_FOLDER_END__": svg=svg.replace('class="rq-icon"','class="rq-icon rq-picker-end"')
         page=page.replace(token,svg)
+    if language == "en":
+        from .i18n import english_template
+        page = english_template(page)
+    if path == "/radar":
+        import json
+        from .i18n import RADAR_LABELS
+        page = page.replace("__RADAR_DISPLAY_CATALOG__", json.dumps(RADAR_LABELS if language=="en" else {},ensure_ascii=True))
+    # The user chooses the UI locale without an external call or cookie; workflow links preserve it.
+    for route, _, _ in routes:
+        page = page.replace(f'href="{route}"', f'href="{route}?lang={language}"')
+    language_switch = (
+        f'<span class="rq-language"><a href="{path}?lang=en" lang="en"'
+        + (' aria-current="true"' if language=="en" else '') + '>EN</a>'
+        + f'<a href="{path}?lang=zh" lang="zh-CN"'
+        + (' aria-current="true"' if language=="zh" else '') + '>中文</a></span>'
+    )
+    page = page.replace('<div class="rq-top">', '<div class="rq-top">'+language_switch, 1)
+    # Prevent longer English labels from making mobile navigation or controls overflow.
+    lang_css = """
+    .rq-language{display:flex;gap:4px;margin-left:auto;order:3;border:1px solid var(--border);border-radius:7px;padding:3px;flex-shrink:0}.rq-language a{text-decoration:none;font-size:12px;padding:3px 8px;color:var(--muted)}.rq-language a[aria-current=true]{background:var(--accent-bg);color:var(--accent);border-radius:4px}
+    html[lang=en] .rq-nav a{font-size:clamp(12px,1.05vw,17px);gap:8px;white-space:normal}
+    html[lang=en] .rq-title .rq-btns button{min-width:0}
+    html[lang=en] .rq-route-intake .rq-title .rq-btns{max-width:100%}
+    html[lang=en] .rq-file-grid label>span:first-child{min-height:1.4em}
+    @media(max-width:760px){html[lang=en] .rq-nav{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}html[lang=en] .rq-nav a{font-size:11px;justify-content:center;line-height:1.2;min-height:37px}html[lang=en] .rq-nav a .rq-icon{width:15px;flex-shrink:0}.rq-top{flex-wrap:wrap;gap:6px}.rq-language{margin-left:auto}.rq-top .model-state{max-width:100%}html[lang=en] .rq-route-intake .rq-btns button{white-space:normal}html[lang=en] .rq-tabs{flex-wrap:wrap}}
+    """
+    page = page.replace("</head>", f"<style>{lang_css}</style></head>", 1)
     return page

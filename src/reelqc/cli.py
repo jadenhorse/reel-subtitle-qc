@@ -77,7 +77,7 @@ def main(argv=None):
             from .radar import MAX_CSV
             if args.csv and args.csv.stat().st_size>MAX_CSV: raise QCError("CSV exceeds 1 MB.")
             result=market_bundle(args.csv.read_text(encoding="utf-8-sig") if args.csv else None)
-            result.pop("demo_script",None)
+            result.pop("demo_script",None); result.pop("demo_script_en",None)
             save_json(args.out,result)
             print(f"{result['observations']} observations, {len(result['cohorts'])} cohorts; no hit prediction")
             return 0

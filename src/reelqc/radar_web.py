@@ -17,6 +17,18 @@ DEMO_SRT=srt([
 ])
 
 
+DEMO_SRT_EN=srt([
+    (0,2000,"You are fired. Leave tonight."),
+    (2000,4500,"I am not just an assistant. I am the heir."),
+    (4500,8000,"CEO, why did you sign this document?"),
+    (8000,11000,"My father gave me the evidence before he went missing."),
+    (12000,15000,"I will never forgive your betrayal."),
+    (16000,19000,"She wants a divorce, but her husband has a letter."),
+    (20000,23000,"Do not open it. Someone knows the secret."),
+    (24000,27000,"Wait. Who is the real heir?"),
+])
+
+
 def market_bundle(csv_text=None, synthetic_history=False):
     if synthetic_history or csv_text is None:
         rows=synthetic_history_rows();origin="synthetic_history"
@@ -26,7 +38,7 @@ def market_bundle(csv_text=None, synthetic_history=False):
     if origin=="synthetic_history": refs=[{"name":"虚构两期示例（非真实市场）","url":"","note":"仅演示同口径占比变化算法；不作为题材建议。"}]
     else: refs=[{"name":"用户导入快照","url":"","note":"数据来自用户 CSV；逐条来源见榜单表。未独立核验。"}]
     return {**radar_report(rows),"origin":origin,"surveys":survey_data(),"sources":refs,
-            "csv_fields":list(FIELDS),"demo_script":DEMO_SRT}
+            "csv_fields":list(FIELDS),"demo_script":DEMO_SRT,"demo_script_en":DEMO_SRT_EN}
 
 
 def handle_radar(server,route,payload):
@@ -85,51 +97,55 @@ PAGE=r"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta nam
 "use strict";
 const $=id=>document.getElementById(id),TOKEN="__TOKEN__";
 let marketReport=null,scriptReport=null,active="market",currentCohort=null,locked=false,expandedThemes=false;
+const displayCatalog=__RADAR_DISPLAY_CATALOG__;
+const uiEnglish=document.documentElement.lang==="en";
+const viewLabel=value=>uiEnglish&&Object.hasOwn(displayCatalog,value)?displayCatalog[value]:value;
+const syntheticLabel=value=>marketReport?.origin==="synthetic_history"?viewLabel(value):value;
 function msg(text,error=false){$("status").hidden=false;$("status").className=error?"error":text.includes("已加载")||text.startsWith("分析完成")?"success":"";$("status").textContent=text}
 async function post(route,payload){const r=await fetch(route,{method:"POST",headers:{"Content-Type":"application/json","X-ReelQC-Token":TOKEN},body:JSON.stringify(payload),cache:"no-store"}),d=await r.json();if(!r.ok)throw Error(d.error||"请求失败");return d}
 function el(tag,text,cls){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x}
 function link(text,url){if(!url)return el("span",text);try{const u=new URL(url);if(u.protocol!=="https:"||u.username||u.password)return el("span",text);const a=el("a",text);a.href=url;a.rel="noopener noreferrer";a.target="_blank";return a}catch{return el("span",text)}}
 function bar(label,value,caption,lower=false){const r=el("div",undefined,"radar-bar"),name=el("span",label,"label");name.title=label;const track=el("div",undefined,"radar-track"),fill=el("div",undefined,"radar-fill"+(lower?" lb":""));fill.style.width=Math.max(0,Math.min(100,Number(value)))+"%";track.append(fill);r.append(name,track,el("span",caption,"value"));return r}
 function row(values){const tr=el("tr");for(const v of values){const td=el("td");if(v instanceof Node)td.append(v);else td.textContent=v===null||v===undefined?"—":String(v);tr.append(td)}return tr}
-function chips(values){const span=el("span");for(const v of values)span.append(el("span",v,"radar-chip"));return span}
+function chips(values){const span=el("span");for(const v of values)span.append(el("span",viewLabel(v),"radar-chip"));return span}
 function selectTab(name){active=name;for(const k of ["market","survey","script"])$(k).hidden=k!==name;for(const b of document.querySelectorAll(".radar-tabs button")){const on=b.dataset.tab===name;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on))}if(name==="script"&&scriptReport)renderModel()}
 for(const b of document.querySelectorAll(".radar-tabs button"))b.onclick=()=>selectTab(b.dataset.tab);
 function renderMarket(m){marketReport=m;$("countTitles").textContent=m.observations;$("countCohorts").textContent=m.cohorts.length;$("countPlatforms").textContent=new Set(m.cohorts.map(c=>c.platform)).size;$("countTrends").textContent=m.cohorts.filter(c=>c.comparison.comparable).length;
-$("cohort").replaceChildren();for(let i=0;i<m.cohorts.length;i++){const c=m.cohorts[i],o=el("option",c.platform+" · "+c.list_name+" · "+c.observed_date);o.value=String(i);$("cohort").append(o)}if(m.origin==="synthetic_history")$("cohort").value=String(m.cohorts.length-1);$("sourceList").replaceChildren(el("h2","来源与采样说明"));for(const s of m.sources){const p=el("p");p.append(link(s.name,s.url),document.createTextNode(" · "+s.note));$("sourceList").append(p)}
-$("surveySet").replaceChildren();for(let i=0;i<m.surveys.length;i++){const opt=el("option",m.surveys[i].name);opt.value=String(i);$("surveySet").append(opt)}renderCohort();renderSurvey()}
+$("cohort").replaceChildren();for(let i=0;i<m.cohorts.length;i++){const c=m.cohorts[i],o=el("option",c.platform+" · "+syntheticLabel(c.list_name)+" · "+c.observed_date);o.value=String(i);$("cohort").append(o)}if(m.origin==="synthetic_history")$("cohort").value=String(m.cohorts.length-1);$("sourceList").replaceChildren(el("h2","来源与采样说明"));for(const s of m.sources){const p=el("p");p.append(link(viewLabel(s.name),s.url),document.createTextNode(" · "+viewLabel(s.note)));$("sourceList").append(p)}
+$("surveySet").replaceChildren();for(let i=0;i<m.surveys.length;i++){const opt=el("option",viewLabel(m.surveys[i].name));opt.value=String(i);$("surveySet").append(opt)}renderCohort();renderSurvey()}
 function renderCohort(){if(!marketReport)return;currentCohort=marketReport.cohorts[Number($("cohort").value)];if(!currentCohort)return;const c=currentCohort;
-$("cohortMeta").textContent=(marketReport.origin==="synthetic_history"?"虚构演示 · ":marketReport.origin==="user_csv"?"用户数据（未核验） · ":"虚构示例 · ")+c.observed_date+" · "+c.market+" · "+c.sample_size+" 条 · 标签覆盖 "+c.tagged_titles+"/"+c.sample_size+" · "+({platform:"平台原始标签",analyst:"研究员基于官方简介标记",user:"用户标签"}[c.tag_basis])+" · "+(c.rank_kind==="ranked_display"?"TOP显示名次":"页面展示顺序（不等同热度排名）");
-$("themeBars").replaceChildren();for(const t of c.themes.slice(0,expandedThemes?c.themes.length:6))$("themeBars").append(bar(t.tag,t.share,t.count+"/"+c.sample_size+" · "+t.share+"%"));if(!c.themes.length)$("themeBars").append(el("p","该样本没有可用标签。"));$("moreThemes").hidden=c.themes.length<=6;$("moreThemes").textContent=expandedThemes?"收起题材":"显示全部 "+c.themes.length+" 个题材";
+$("cohortMeta").textContent=(marketReport.origin==="synthetic_history"?"虚构演示 · ":marketReport.origin==="user_csv"?"用户数据（未核验） · ":"虚构示例 · ")+c.observed_date+" · "+syntheticLabel(c.market)+" · "+c.sample_size+" 条 · 标签覆盖 "+c.tagged_titles+"/"+c.sample_size+" · "+({platform:"平台原始标签",analyst:"研究员基于官方简介标记",user:"用户标签"}[c.tag_basis])+" · "+(c.rank_kind==="ranked_display"?"TOP显示名次":"页面展示顺序（不等同热度排名）");
+$("themeBars").replaceChildren();for(const t of c.themes.slice(0,expandedThemes?c.themes.length:6))$("themeBars").append(bar(viewLabel(t.tag),t.share,t.count+"/"+c.sample_size+" · "+t.share+"%"));if(!c.themes.length)$("themeBars").append(el("p","该样本没有可用标签。"));$("moreThemes").hidden=c.themes.length<=6;$("moreThemes").textContent=expandedThemes?"收起题材":"显示全部 "+c.themes.length+" 个题材";
 $("pairs").replaceChildren();for(const p of c.combinations.slice(0,4)){const item=el("div",undefined,"radar-pair");item.append(chips(p.tags),el("b",p.count+" 部 · "+p.share+"%"));$("pairs").append(item)}
 if(!c.combinations.length)$("pairs").append(el("p","样本中未出现已标注的题材组合。"));
-$("idea").textContent=c.combinations.length?(marketReport.origin==="synthetic_history"?"虚构示例组合：「":"试验方向：可先测试「")+c.combinations[0].tags.join("＋")+"」组合，它在本页出现 "+c.combinations[0].count+" 次；只是创意假设而非成功因果。":"需要更多已标注样本，暂不建议按组合做判断。";
-$("titleRows").replaceChildren();for(const r of c.titles)$("titleRows").append(row([r.position,r.title,chips(r.tags),r.display_counter||"未披露",link("原页",r.tag_source_url||r.source_url)]));$("rowCount").textContent=c.titles.length+" 条观察";
-const t=c.comparison;$("trend").textContent=t.comparable?"同口径 "+t.old_date+" → "+t.new_date+"；仅比较选定榜单的出现份额变化。":"不可计算趋势："+t.reason;$("trendRows").replaceChildren();if(t.comparable){for(const d of t.deltas.slice(0,8)){const p=el("p",d.tag+" · "+d.old_count+" → "+d.new_count+" · "+(d.delta_pp>0?"+":"")+d.delta_pp+" 个百分点");$("trendRows").append(p)}}renderComparison();renderModel()}
+$("idea").textContent=c.combinations.length?(marketReport.origin==="synthetic_history"?"虚构示例组合：「":"试验方向：可先测试「")+c.combinations[0].tags.map(viewLabel).join("＋")+"」组合，它在本页出现 "+c.combinations[0].count+" 次；只是创意假设而非成功因果。":"需要更多已标注样本，暂不建议按组合做判断。";
+$("titleRows").replaceChildren();for(const r of c.titles)$("titleRows").append(row([r.position,syntheticLabel(r.title),chips(r.tags),r.display_counter||"未披露",link("原页",r.tag_source_url||r.source_url)]));$("rowCount").textContent=c.titles.length+" 条观察";
+const t=c.comparison;$("trend").textContent=t.comparable?"同口径 "+t.old_date+" → "+t.new_date+"；仅比较选定榜单的出现份额变化。":"不可计算趋势："+viewLabel(t.reason);$("trendRows").replaceChildren();if(t.comparable){for(const d of t.deltas.slice(0,8)){const p=el("p",viewLabel(d.tag)+" · "+d.old_count+" → "+d.new_count+" · "+(d.delta_pp>0?"+":"")+d.delta_pp+" 个百分点");$("trendRows").append(p)}}renderComparison();renderModel()}
 function renderComparison(){if(!marketReport||!currentCohort)return;let prior=$("compareCohort").value;$("compareCohort").replaceChildren();const others=marketReport.cohorts.filter(c=>c.id!==currentCohort.id);$("compareSection").hidden=!others.length;
-for(const c of others){const o=el("option",c.platform+" · "+c.observed_date+" · "+c.list_name);o.value=c.id;$("compareCohort").append(o)}
+for(const c of others){const o=el("option",c.platform+" · "+c.observed_date+" · "+syntheticLabel(c.list_name));o.value=c.id;$("compareCohort").append(o)}
 if(others.some(c=>c.id===prior))$("compareCohort").value=prior;
 const b=others.find(c=>c.id===$("compareCohort").value)||others[0];if(!b)return;
-const a=currentCohort,ta=new Map(a.themes.map(t=>[t.tag,t.count])),tb=new Map(b.themes.map(t=>[t.tag,t.count])),keys=[...new Set([...ta.keys(),...tb.keys()])].sort((x,y)=>Math.max(tb.get(y)||0,ta.get(y)||0)-Math.max(tb.get(x)||0,ta.get(x)||0)||x.localeCompare(y));$("compareA").textContent=a.platform+" · "+a.observed_date+" (n="+a.sample_size+")";$("compareB").textContent=b.platform+" · "+b.observed_date+" (n="+b.sample_size+")";$("compareRows").replaceChildren();for(const key of keys.slice(0,20))$("compareRows").append(row([key,(ta.get(key)||0)+"/"+a.sample_size,(tb.get(key)||0)+"/"+b.sample_size]));
+const a=currentCohort,ta=new Map(a.themes.map(t=>[t.tag,t.count])),tb=new Map(b.themes.map(t=>[t.tag,t.count])),keys=[...new Set([...ta.keys(),...tb.keys()])].sort((x,y)=>Math.max(tb.get(y)||0,ta.get(y)||0)-Math.max(tb.get(x)||0,ta.get(x)||0)||x.localeCompare(y));$("compareA").textContent=a.platform+" · "+a.observed_date+" (n="+a.sample_size+")";$("compareB").textContent=b.platform+" · "+b.observed_date+" (n="+b.sample_size+")";$("compareRows").replaceChildren();for(const key of keys.slice(0,20))$("compareRows").append(row([viewLabel(key),(ta.get(key)||0)+"/"+a.sample_size,(tb.get(key)||0)+"/"+b.sample_size]));
 $("compareNote").textContent="当前标签口径 "+a.tag_basis+"（覆盖 "+a.tagged_titles+"/"+a.sample_size+"）；参照 "+b.tag_basis+"（覆盖 "+b.tagged_titles+"/"+b.sample_size+"）。不同平台、地区、标签口径和采样规模不代表真实市场份额。"}
 $("compareCohort").onchange=renderComparison;
-function renderSurvey(){if(!marketReport)return;const s=marketReport.surveys[Number($("surveySet").value)];if(!s)return;$("surveyMetric").textContent=s.metric;$("surveyMarket").textContent=s.market+" · "+s.date;$("surveyNotes").textContent=s.notes;$("surveySource").replaceChildren(link("原创虚构示例",s.source_url));$("surveyBars").replaceChildren();for(const [name,v,kind] of s.values)$("surveyBars").append(bar(name,v,(kind==="greater_than"?">":"")+v+"%",kind==="greater_than"))}
+function renderSurvey(){if(!marketReport)return;const s=marketReport.surveys[Number($("surveySet").value)];if(!s)return;$("surveyMetric").textContent=viewLabel(s.metric);$("surveyMarket").textContent=viewLabel(s.market)+" · "+s.date;$("surveyNotes").textContent=viewLabel(s.notes);$("surveySource").replaceChildren(link("原创虚构示例",s.source_url));$("surveyBars").replaceChildren();for(const [name,v,kind] of s.values)$("surveyBars").append(bar(viewLabel(name),v,(kind==="greater_than"?">":"")+v+"%",kind==="greater_than"))}
 $("cohort").onchange=()=>{expandedThemes=false;renderCohort()};$("moreThemes").onclick=()=>{expandedThemes=!expandedThemes;renderCohort()};$("surveySet").onchange=renderSurvey;
 async function loadMarket(csv,synthetic=false){try{msg("正在解析市场快照…");const d=await post("/radar-market",synthetic?{synthetic_history:true}:csv===undefined?{}:{csv});renderMarket(d);msg((d.origin==="synthetic_history"?"虚构两期演示，非真实市场":"导入数据")+"已加载；结论仅在各自样本口径内成立。")}catch(e){msg(e.message,true)}}
 $("resetMarket").onclick=()=>{selectTab("market");loadMarket()};$("historyDemo").onclick=()=>loadMarket(undefined,true);$("csvFile").onchange=async()=>{const f=$("csvFile").files[0];if(!f)return;if(f.size>1000000){msg("CSV 超过 1 MB",true);return}await loadMarket(await f.text())};
 function download(name,type,data){const a=el("a"),url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 $("csvTemplate").onclick=()=>{if(marketReport)download("reelqc-radar-template.csv","text/csv;charset=utf-8",marketReport.csv_fields.join(",")+"\n")};
-$("exportRadar").onclick=()=>{if(marketReport)download("reelqc-radar-analysis.json","application/json;charset=utf-8",JSON.stringify({market:marketReport,script_features:scriptReport,selected_cohort:currentCohort?.id||null},(k,v)=>k==="demo_script"?undefined:v,2))};
+$("exportRadar").onclick=()=>{if(marketReport)download("reelqc-radar-analysis.json","application/json;charset=utf-8",JSON.stringify({market:marketReport,script_features:scriptReport,selected_cohort:currentCohort?.id||null},(k,v)=>k.startsWith("demo_script")?undefined:v,2))};
 $("scriptFile").onchange=async()=>{const f=$("scriptFile").files[0];if(!f)return;if(f.size>250000){msg("剧本超过 250 KB",true);return}$("scriptKind").value=f.name.toLowerCase().endsWith(".srt")?"srt":"text";$("scriptText").value=await f.text()};
-$("scriptExample").onclick=()=>{if(marketReport){$("scriptKind").value="srt";$("scriptText").value=marketReport.demo_script;runScript()}};
+$("scriptExample").onclick=()=>{if(marketReport){$("scriptKind").value="srt";$("scriptText").value=uiEnglish?marketReport.demo_script_en:marketReport.demo_script;runScript()}};
 function fmt(ms){if(ms===null)return "无时间";const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")+"."+String(ms%1000).padStart(3,"0")}
 function renderModel(){if(!scriptReport)return;const m=scriptReport.model;$("modelRows").replaceChildren();$("modelCohort").textContent=currentCohort?"参照："+currentCohort.platform+" · "+currentCohort.observed_date:"没有选定参照榜单。";
-$("modelStatus").textContent=m.status==="scored"?"本地模型 · "+m.sampled_units+" 个采样文本单元 · 按平均相似度排列":m.reason||"未启用语义模型。";
-for(const c of m.candidates||[]){const t=currentCohort?.themes.find(t=>t.tag===c.tag);$("modelRows").append(row([c.tag,c.mean_similarity.toFixed(3),c.best_unit,t?t.count+"/"+currentCohort.sample_size:currentCohort?"本样本未标注":"—"]))}
+$("modelStatus").textContent=m.status==="scored"?"本地模型 · "+m.sampled_units+" 个采样文本单元 · 按平均相似度排列":viewLabel(m.reason)||"未启用语义模型。";
+for(const c of m.candidates||[]){const t=currentCohort?.themes.find(t=>t.tag===c.tag);$("modelRows").append(row([viewLabel(c.tag),c.mean_similarity.toFixed(3),c.best_unit,t?t.count+"/"+currentCohort.sample_size:currentCohort?"本样本未标注":"—"]))}
 if(!(m.candidates||[]).length){const tr=el("tr"),td=el("td","无评分结果。");td.colSpan=4;tr.append(td);$("modelRows").append(tr)}}
 function showScript(r){scriptReport=r;document.querySelector(".radar-script").classList.add("has-result");$("scriptEmpty").hidden=true;$("scriptResult").hidden=false;$("scriptDetails").hidden=false;$("scriptMode").textContent=r.mode==="timed"?"时间轴":"纯文本";
 $("scriptUnits").textContent=r.units;const by=Object.fromEntries(r.signals.map(s=>[s.signal,s]));$("hookConflict").textContent=by.conflict.opening_units;$("revealCount").textContent=by.reveal.units;$("endSuspense").textContent=by.suspense.ending_units;
-$("scriptWindow").textContent=r.opening_label+" · "+r.opening_units+" 条；"+r.ending_label+" · "+r.ending_units+" 条。反转密度是关键词线索，不是已确认的剧情反转。";$("signalRows").replaceChildren();for(const s of r.signals)$("signalRows").append(row([s.label,s.units,s.opening_units,s.ending_units,s.per_10_units]));$("roleChips").replaceChildren();for(const v of r.role_mentions){const chip=el("span",v.category+" · "+v.units+" 单元","radar-chip");chip.title=v.matched_terms.join("、");$("roleChips").append(chip)}if(!r.role_mentions.length)$("roleChips").append(el("span","未命中关系角色词。"));
-$("suggestions").replaceChildren();for(const a of r.suggestions)$("suggestions").append(el("li",a));$("evidenceMeta").textContent="显示 "+r.evidence.length+" 项；超出证据上限省略 "+r.evidence_omitted+" 项。未保存原文。";$("evidenceRows").replaceChildren();for(const e of r.evidence)$("evidenceRows").append(row([e.unit,fmt(e.start_ms),e.label,e.matches.join("、")]));
+$("scriptWindow").textContent=viewLabel(r.opening_label)+" · "+r.opening_units+" 条；"+viewLabel(r.ending_label)+" · "+r.ending_units+" 条。反转密度是关键词线索，不是已确认的剧情反转。";$("signalRows").replaceChildren();for(const s of r.signals)$("signalRows").append(row([viewLabel(s.label),s.units,s.opening_units,s.ending_units,s.per_10_units]));$("roleChips").replaceChildren();for(const v of r.role_mentions){const chip=el("span",viewLabel(v.category)+" · "+v.units+" 单元","radar-chip");chip.title=v.matched_terms.join("、");$("roleChips").append(chip)}if(!r.role_mentions.length)$("roleChips").append(el("span","未命中关系角色词。"));
+$("suggestions").replaceChildren();for(const a of r.suggestions)$("suggestions").append(el("li",viewLabel(a)));$("evidenceMeta").textContent="显示 "+r.evidence.length+" 项；超出证据上限省略 "+r.evidence_omitted+" 项。未保存原文。";$("evidenceRows").replaceChildren();for(const e of r.evidence)$("evidenceRows").append(row([e.unit,fmt(e.start_ms),viewLabel(e.label),e.matches.join("、")]));
 renderModel()}
 async function runScript(){if(locked)return;locked=true;$("analyzeScript").disabled=true;$("scriptExample").disabled=true;try{msg("本机提取叙事线索与可选模型题材候选…");showScript(await post("/radar-script",{text:$("scriptText").value,kind:$("scriptKind").value,use_model:$("useModel").checked}));msg("分析完成。所有结果为筛查候选，不等于作品成功率。")}catch(e){msg(e.message,true)}finally{locked=false;$("analyzeScript").disabled=false;$("scriptExample").disabled=false}}
 $("analyzeScript").onclick=runScript;loadMarket();

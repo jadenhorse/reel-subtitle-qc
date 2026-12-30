@@ -8,7 +8,9 @@ A local-first subtitle delivery gate for localization producers, reviewers and i
 
 [中文](README.zh-CN.md) · [Usage guide](docs/USAGE.md) · [Sample audit report](examples/report.html) · [Redelivery report](examples/redelivery_receipt.html) · [Model challenge](examples/benchmark/README.md)
 
-![ReelQC workbench displaying an original synthetic delivery](examples/workbench-v05.png)
+![English workbench displaying an original synthetic delivery](examples/workbench-v08-en.png)
+
+[Watch the 28-second actual workbench walkthrough](examples/quick-demo.webp) (original fictional data; actual local model in semantic view).
 
 ## 30-second tryout
 
@@ -20,7 +22,7 @@ python3 ReelQC.pyz demo --out demo-output
 python3 ReelQC.pyz web --port 8765
 ```
 
-Open `demo-output/report/report.html` or visit the loopback address printed by the server. Click the synthetic example. On Windows with Python installed, substitute `py -3` for `python3`. The portable archive is reproducible; the basic app needs only the Python standard library. It does **not** include model weights. The archive's CLI is English; the current browser workbench is Simplified Chinese.
+Open `demo-output/report/report.html` or visit the printed loopback address with `?lang=en`, e.g. http://127.0.0.1:8765/?lang=en. Click **Try sample**. On Windows with Python installed, substitute `py -3` for `python3`. The portable archive is reproducible; the basic app needs only the Python standard library. It does **not** include model weights. The CLI is English; the browser supports **EN / 中文** on all four workspaces. The language switch preserves navigation; reports retain stable rule IDs and original user data.
 
 For an installed CLI instead: `python -m pip install .` and then `reelqc --help`.
 

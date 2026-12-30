@@ -6,7 +6,9 @@
 
 [English](README.md) · [详细使用手册](docs/USAGE.zh-CN.md) · [质检报告](examples/report.html) · [复交验收单](examples/redelivery_receipt.html) · [模型实测](examples/benchmark/README.md)
 
-![本地合成字幕质检工作台](examples/workbench-v05.png)
+![本地合成字幕质检工作台](examples/workbench-v08-en.png)
+
+[28 秒实际操作演示](examples/quick-demo.webp)（原创虚构数据，语义复核使用真实本地模型）。
 
 ## 免安装体验
 
@@ -18,7 +20,7 @@ python3 ReelQC.pyz demo --out demo-output
 python3 ReelQC.pyz web --port 8765
 ```
 
-打开终端显示的本机地址，点击合成示例，或者打开 `demo-output/report/report.html`。Windows 可将 `python3` 换成 `py -3`。单文件应用不需要 pip 安装、不下载模型，文件字节可复现。也可以常规安装：`python -m pip install .`。
+打开终端显示的本机地址（中文可加 `?lang=zh`，英文可加 `?lang=en`），点击合成示例，或者打开 `demo-output/report/report.html`。Windows 可将 `python3` 换成 `py -3`。单文件应用不需要 pip 安装、不下载模型，文件字节可复现。也可以常规安装：`python -m pip install .`。
 
 | 工作区 | 对应实际需求 |
 |---|---|

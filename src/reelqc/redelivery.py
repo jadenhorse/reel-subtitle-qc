@@ -211,7 +211,7 @@ def receipt_html(r):
     return f"""<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reel QC batch reconciliation</title>
 <style>body{{background:#f4f7fa;color:#182c3d;font:15px/1.5 system-ui,sans-serif;margin:0}}main{{max-width:1080px;margin:auto;padding:32px 18px}}h1{{font-size:28px}}.cards{{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}}.cards div,section{{background:white;border:1px solid #d7e2ee;border-radius:12px;padding:16px}}strong{{display:block;font-size:26px}}.cards span,footer{{color:#65758a}}section{{margin:18px 0;overflow:auto}}table{{border-collapse:collapse;width:100%;min-width:700px}}td,th{{border-bottom:1px solid #e8edf4;padding:10px;text-align:left}}.tag{{color:#1d5eaf;font-weight:bold}}</style>
 <main><div class="tag">REEL QC · BATCH RECONCILIATION</div><h1>复交验收单 / Redelivery receipt</h1><p>{e(r["series_id"])} · {e(r["base_batch"])} → {e(r["incoming_batch"])} · {e(r["ruleset"])}</p><div class="cards">{cards_html}</div>
-<section><h2>轨道变化 / Slot transitions</h2><p>{e(s["transitions"])}</p><table><thead><tr><th>集数</th><th>语言</th><th>变化</th><th>原状态</th><th>现状态</th><th>原检查项</th><th>现检查项</th></tr></thead><tbody>{"".join(rows)}</tbody></table></section><footer>{e(r["scope"])}</footer></main></html>"""
+<section><h2>轨道变化 / Slot transitions</h2><p>{e(s["transitions"])}</p><table><thead><tr><th>Episode / 集数</th><th>Locale / 语言</th><th>Transition / 变化</th><th>Before / 原状态</th><th>After / 现状态</th><th>Prior findings</th><th>Current findings</th></tr></thead><tbody>{"".join(rows)}</tbody></table></section><footer>{e(r["scope"])}</footer></main></html>"""
 
 
 def write_comparison(r,out):

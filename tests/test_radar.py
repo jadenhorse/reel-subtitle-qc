@@ -29,6 +29,16 @@ class RadarTests(unittest.TestCase):
         self.assertTrue(all(c["platform"]=="SYNTHETIC" for c in r["cohorts"]))
         self.assertTrue(all(s["name"].startswith("SYNTHETIC") for s in r["surveys"]))
 
+    def test_english_sample_and_catalog_preserve_canonical_data(self):
+        from reelqc.i18n import RADAR_LABELS
+        bundle=market_bundle()
+        script=bundle["demo_script_en"]
+        self.assertIn("I am the heir",script)
+        self.assertEqual(analyze_script(script,"srt")["units"],8)
+        for cohort in bundle["cohorts"]:
+            for theme in cohort["themes"]:
+                self.assertIn(theme["tag"],RADAR_LABELS)
+        self.assertEqual(bundle["origin"],"synthetic_history")
     def test_round_trip_template(self):
         rows=synthetic_history_rows()
         self.assertEqual(len(parse_csv(csv_bytes(rows))),8)

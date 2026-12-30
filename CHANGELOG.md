@@ -1,6 +1,12 @@
 # Changelog
 
-## 0.7.0 — local release candidate
+## 0.8.0 — international onboarding
+
+- Local English and Simplified Chinese UI for all four workspaces; explicit language URLs and browser preference.
+- Original English timed script demo, localized radar display labels without changing canonical result data, bilingual HTML report labels.
+- 28-second actual browser walkthrough captured from fictional deliveries; responsive language switch.
+
+## 0.7.0 — first public release
 
 - Reproducible portable `ReelQC.pyz`; basic CLI and web workbench can run without pip or model download.
 - English and Chinese onboarding, complete guides retained under docs.
